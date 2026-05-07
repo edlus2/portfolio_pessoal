@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Trabalho Acadêmico - Versão Final</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #e5e7eb;
+            font-family: 'Arial', sans-serif;
+        }
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 30mm 20mm 20mm 30mm; /* Margens ABNT */
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            position: relative;
+            color: black;
+            line-height: 1.5;
+        }
+        .canvas-table th, .canvas-table td {
+            border: 1px solid black;
+            padding: 8px;
+            font-size: 11px;
+            vertical-align: top;
+        }
+        .tooltip {
+            position: absolute;
+            left: -160px;
+            width: 150px;
+            background: #2563eb;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="max-w-4xl mx-auto mb-10 bg-green-600 text-white p-6 rounded-lg shadow-lg">
+        <h1 class="text-2xl font-bold mb-2">Manual Visual - Versão com Imagens</h1>
+        <p>Edgar, agora o guia está completo! Veja como as imagens dão vida ao projeto. Você pode clicar com o botão direito nelas e "Copiar Imagem" para colar direto no seu Word.</p>
+    </div>
+
+    <!-- PÁGINA 1: CAPA -->
+    <div class="page overflow-hidden">
+        <div class="tooltip" style="top: 30mm;">Margem Superior: 3cm. Fonte Arial 12.</div>
+        <div class="text-center font-bold uppercase space-y-1">
+            <p>FACULDADE UNIFATESIE</p>
+            <p>BACHARELADO EM ENGENHARIA DE SOFTWARE</p>
+        </div>
+
+        <!-- LOGOTIPO REAL -->
+        <div class="tooltip" style="top: 65mm;">Sugestão de Logotipo: Use uma imagem que remeta a saúde/alimentação.</div>
+        <div class="mx-auto mt-10 w-32 h-32 overflow-hidden rounded-full border-4 border-green-100 shadow-md">
+            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=200&h=200&fit=crop" alt="Logo Saúde" class="w-full h-full object-cover">
+        </div>
+
+        <div style="margin-top: 20mm;" class="text-center font-bold uppercase">
+            <p>EDGAR DA SILVA PEIXOTO</p>
+        </div>
+
+        <div style="margin-top: 45mm;" class="text-center font-bold uppercase space-y-2">
+            <h2 class="text-xl">ATIVIDADE PRÁTICA: EMPREENDEDORISMO E INOVAÇÃO (DISC. 7)</h2>
+            <p class="text-lg font-normal italic">PLANEJAMENTO DE NEGÓCIO COM A FERRAMENTA CANVAS</p>
+        </div>
+
+        <div class="absolute bottom-10 left-0 right-0 text-center font-bold uppercase">
+            <p>SERRA - ES</p>
+            <p>2026</p>
+        </div>
+    </div>
+
+    <!-- PÁGINA 2: CONTEÚDO -->
+    <div class="page overflow-hidden">
+        <h3 class="font-bold mb-4">1. O que é o Canvas e por que ele ajuda a organizar uma ideia de negócio?</h3>
+        <p class="text-justify mb-6">
+            O Business Model Canvas (BMC) é uma ferramenta estratégica que permite visualizar o modelo de negócio em uma única tela. Ele ajuda a organizar a ideia porque permite que o empreendedor veja como o valor é criado, entregue e capturado. Para um negócio iniciante, o Canvas é essencial para identificar se a ideia é viável financeiramente e se atende às necessidades do público-alvo.
+        </p>
+
+        <div class="flex gap-4 mb-6">
+            <div class="w-2/3">
+                <h3 class="font-bold mb-4">2. Modelo Canvas (Planejamento Estratégico)</h3>
+                <p class="text-sm text-gray-600 italic mb-2">Abaixo, a representação visual da estrutura do negócio:</p>
+            </div>
+            <!-- FOTO DO PRODUTO REAL -->
+            <div class="w-1/3">
+                <div class="tooltip" style="top: 80mm; left: auto; right: -160px;">Foto real para ilustrar a qualidade do produto.</div>
+                <div class="h-32 w-full overflow-hidden rounded-lg shadow-sm border border-gray-200">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=200&fit=crop" alt="Marmita Saudável" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+        
+        <table class="canvas-table w-full mb-6">
+            <tr class="bg-green-50 font-bold">
+                <th width="20%">Parceiros Principais</th>
+                <th width="20%">Atividades Principais</th>
+                <th width="20%">Proposta de Valor</th>
+                <th width="20%">Relacionamento</th>
+                <th width="20%">Segmento de Clientes</th>
+            </tr>
+            <tr>
+                <td>Fornecedores locais; Entregadores.</td>
+                <td>Preparo; Marketing; Vendas.</td>
+                <td>Marmitas saudáveis focadas em produtividade.</td>
+                <td>WhatsApp Business; Pós-venda.</td>
+                <td>Pessoas em Home Office em Serra/ES.</td>
+            </tr>
+            <tr class="bg-green-50 font-bold">
+                <th colspan="2">Recursos Principais</th>
+                <th>Canais</th>
+                <th colspan="2">Fontes de Receita</th>
+            </tr>
+            <tr>
+                <td colspan="2">Cozinha; Smartphone; Estoque inicial.</td>
+                <td>WhatsApp; Instagram; iFood.</td>
+                <td colspan="2">Vendas unitárias; Planos semanais.</td>
+            </tr>
+        </table>
+
+        <h3 class="font-bold mb-2">3. As três partes mais importantes para começar</h3>
+        <ul class="list-disc ml-6 mb-4">
+            <li><strong>Proposta de Valor:</strong> Saúde e praticidade para o trabalhador remoto.</li>
+            <li><strong>Segmentos de Clientes:</strong> Nicho de Home Office.</li>
+            <li><strong>Estrutura de Custos:</strong> Gestão de desperdícios.</li>
+        </ul>
+
+        <h3 class="font-bold mb-2">4. Ideias Criativas</h3>
+        <p class="mb-4 text-justify">Linha "Deep Work" (alimentos para o foco) e sistema de fidelidade por assinatura mensal.</p>
+
+        <h3 class="font-bold mb-2">5. Riscos e Prevenção</h3>
+        <p class="mb-4 text-justify">Pedidos agendados para evitar perdas e raio de entrega otimizado para rapidez.</p>
+
+        <h3 class="font-bold mb-2">6. Conclusão</h3>
+        <p class="text-justify italic">
+            Como estudante de Engenharia de Software, entendo que a organização é a base de qualquer sistema eficiente. O Canvas é o algoritmo de sucesso para o meu negócio.
+        </p>
+    </div>
+
+</body>
+</html>
