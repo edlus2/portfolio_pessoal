@@ -117,173 +117,175 @@ window.addEventListener('load', () => {
         });
     }
 
-    // --- 6. MINI EDGAR 3D — criança correndo atrás do mouse ---
-    initMiniEdgar();
+    // --- 6. BICHINHO 3D — persegue o mouse por todo o site ---
+    initBichinho();
 });
 
-// Mini Edgar: um modelo 3D low-poly de criança, montado com primitivas do
-// Three.js (cabeça, cabelo, corpo, braços e pernas). Ele corre atrás do
-// ponto do mouse/toque projetado no chão, com pernas e braços balançando,
-// corpo inclinado para frente e um anel marcando o ponto que ele persegue.
-// Se o Three.js não carregar, mostra a mensagem de fallback da página.
-function initMiniEdgar() {
-    const canvas = document.getElementById('mini-edgar-canvas');
-    if (!canvas) return;
-    if (typeof THREE === 'undefined') {
-        const fallback = document.getElementById('mini-edgar-fallback');
-        if (fallback) fallback.style.display = 'block';
-        return;
-    }
+// Bichinho: um alienzinho verde 3D, montado com primitivas do Three.js
+// (corpo redondo, barriga clara, olhos grandes, antena com bolinha brilhante,
+// bracinhos e pezinhos). Ele vive num canvas fixo e transparente por cima
+// do site todo, sem bloquear cliques, e persegue o ponto do mouse ou do
+// toque onde quer que ele esteja na página. Quando alcança o ponto, ele
+// fica parado, respirando e piscando; quando o mouse se mexe, ele pula e
+// corre atrás de novo. Se o Three.js não carregar, nada aparece e o site
+// continua normal.
+function initBichinho() {
+    const canvas = document.getElementById('bichinho-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf1f5f9);
+    // Câmera olhando para um plano na tela: o bichinho se move em X/Y da tela.
     const camera = new THREE.PerspectiveCamera(45, 2, 0.1, 100);
-    camera.position.set(0, 2.6, 6.5);
-    camera.lookAt(0, 0.9, 0);
+    camera.position.set(0, 0, 10);
+    camera.lookAt(0, 0, 0);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
     const luz = new THREE.DirectionalLight(0xffffff, 0.9);
-    luz.position.set(3, 6, 4);
+    luz.position.set(3, 5, 6);
     scene.add(luz);
 
-    // Chão
-    const chao = new THREE.Mesh(
-        new THREE.PlaneGeometry(12, 5),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 })
-    );
-    chao.rotation.x = -Math.PI / 2;
-    scene.add(chao);
+    const verde = new THREE.MeshStandardMaterial({ color: 0x7ed957, roughness: 0.7 });
+    const barrigaMat = new THREE.MeshStandardMaterial({ color: 0xd8f7c0, roughness: 0.8 });
+    const brancoMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+    const pretoMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 });
+    const cianoMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.3, emissive: 0x0e7490, emissiveIntensity: 0.6 });
 
-    const pele = new THREE.MeshStandardMaterial({ color: 0xf2c89b, roughness: 0.8 });
-    const cabeloMat = new THREE.MeshStandardMaterial({ color: 0x4a2f1d, roughness: 0.9 });
-    const camisaMat = new THREE.MeshStandardMaterial({ color: 0x4f46e5, roughness: 0.8 });
-    const calcaMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.8 });
-    const pretoMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6 });
+    const bicho = new THREE.Group();
+    scene.add(bicho);
 
-    const edgar = new THREE.Group();
-    scene.add(edgar);
-
-    // Corpo (camisa)
-    const corpo = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.7, 16), camisaMat);
-    corpo.position.y = 0.75;
-    edgar.add(corpo);
-    // Cabeça
-    const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 18), pele);
-    cabeca.position.y = 1.45;
-    edgar.add(cabeca);
-    // Cabelo
-    const cabelo = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 18), cabeloMat);
-    cabelo.scale.set(1, 0.55, 1);
-    cabelo.position.set(0, 1.62, -0.06);
-    edgar.add(cabelo);
-    // Olhos
-    [-0.16, 0.16].forEach((x) => {
-        const olho = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), pretoMat);
-        olho.position.set(x, 1.48, 0.4);
-        edgar.add(olho);
+    const corpo = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 18), verde);
+    corpo.scale.set(1, 1.05, 0.85);
+    bicho.add(corpo);
+    const barriga = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 16), barrigaMat);
+    barriga.scale.set(0.9, 1, 0.5);
+    barriga.position.set(0, -0.12, 0.32);
+    bicho.add(barriga);
+    // Olhos grandes
+    [-0.2, 0.2].forEach((x) => {
+        const olho = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), brancoMat);
+        olho.position.set(x, 0.18, 0.42);
+        bicho.add(olho);
+        const pupila = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), pretoMat);
+        pupila.position.set(x, 0.18, 0.55);
+        bicho.add(pupila);
     });
-
-    // Braços e pernas com pivô no ombro/quadril, para balançar correndo
+    // Antena com bolinha brilhante
+    const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), verde);
+    haste.position.set(0, 0.72, 0);
+    haste.rotation.z = 0.25;
+    bicho.add(haste);
+    const bolinha = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), cianoMat);
+    bolinha.position.set(0.1, 0.92, 0);
+    bicho.add(bolinha);
+    // Bracinhos e pezinhos com pivô, para balançar correndo
     function membro(material, raio, comprimento, x, y) {
         const pivor = new THREE.Group();
         pivor.position.set(x, y, 0);
-        const parte = new THREE.Mesh(new THREE.CylinderGeometry(raio, raio * 0.85, comprimento, 12), material);
+        const parte = new THREE.Mesh(new THREE.CylinderGeometry(raio, raio * 0.85, comprimento, 10), material);
         parte.position.y = -comprimento / 2;
         pivor.add(parte);
-        edgar.add(pivor);
+        bicho.add(pivor);
         return pivor;
     }
-    const bracoEsq = membro(camisaMat, 0.09, 0.55, -0.42, 1.02);
-    const bracoDir = membro(camisaMat, 0.09, 0.55, 0.42, 1.02);
-    const pernaEsq = membro(calcaMat, 0.11, 0.5, -0.18, 0.42);
-    const pernaDir = membro(calcaMat, 0.11, 0.5, 0.18, 0.42);
-
-    // Anel que marca o ponto do mouse no chão
-    const anel = new THREE.Mesh(
-        new THREE.RingGeometry(0.18, 0.26, 32),
-        new THREE.MeshBasicMaterial({ color: 0x4f46e5, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+    const bracoEsq = membro(verde, 0.07, 0.4, -0.55, 0.05);
+    const bracoDir = membro(verde, 0.07, 0.4, 0.55, 0.05);
+    const peEsq = membro(verde, 0.09, 0.25, -0.25, -0.45);
+    const peDir = membro(verde, 0.09, 0.25, 0.25, -0.45);
+    // Sombra suave no chão imaginário, abaixo do bicho
+    const sombra = new THREE.Mesh(
+        new THREE.CircleGeometry(0.45, 24),
+        new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.12 })
     );
-    anel.rotation.x = -Math.PI / 2;
-    anel.position.set(1.5, 0.02, 0);
-    scene.add(anel);
+    sombra.position.set(0, -0.75, -0.1);
+    bicho.add(sombra);
 
-    const alvo = new THREE.Vector3(1.5, 0, 0);
+    // O alvo é o mouse na tela, convertido para o mundo 3D no plano z=0.
+    const alvo = new THREE.Vector3(1.5, -0.5, 0);
     const raio = new THREE.Raycaster();
-    const planoChao = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const planoTela = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
     const ponto = new THREE.Vector3();
+    let limiteX = 4;
+    let limiteY = 2.5;
 
     function atualizarAlvo(clientX, clientY) {
-        const ret = canvas.getBoundingClientRect();
-        const nx = ((clientX - ret.left) / ret.width) * 2 - 1;
-        const ny = -((clientY - ret.top) / ret.height) * 2 + 1;
+        const nx = (clientX / window.innerWidth) * 2 - 1;
+        const ny = -((clientY / window.innerHeight) * 2 - 1);
         raio.setFromCamera({ x: nx, y: ny }, camera);
-        if (raio.ray.intersectPlane(planoChao, ponto)) {
-            alvo.x = Math.max(-4.5, Math.min(4.5, ponto.x));
-            alvo.z = Math.max(-1.6, Math.min(1.6, ponto.z));
+        if (raio.ray.intersectPlane(planoTela, ponto)) {
+            alvo.x = Math.max(-limiteX, Math.min(limiteX, ponto.x));
+            alvo.y = Math.max(-limiteY, Math.min(limiteY, ponto.y));
         }
     }
-    canvas.addEventListener('pointermove', (e) => atualizarAlvo(e.clientX, e.clientY));
-    canvas.addEventListener('pointerdown', (e) => atualizarAlvo(e.clientX, e.clientY));
+    window.addEventListener('pointermove', (e) => atualizarAlvo(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('pointerdown', (e) => atualizarAlvo(e.clientX, e.clientY), { passive: true });
 
     function redimensionar() {
-        const largura = canvas.clientWidth || 600;
-        const altura = canvas.clientHeight || 340;
+        const largura = window.innerWidth;
+        const altura = window.innerHeight;
         renderer.setSize(largura, altura, false);
         camera.aspect = largura / altura;
         camera.updateProjectionMatrix();
+        const alturaVisivel = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+        limiteX = (alturaVisivel * camera.aspect) / 2 - 0.7;
+        limiteY = alturaVisivel / 2 - 0.7;
     }
     window.addEventListener('resize', redimensionar);
     redimensionar();
+    bicho.position.set(0, -0.5, 0);
 
     let ultimoTempo = performance.now();
     let tempoCorrida = 0;
-    let anguloAtual = 0;
+    let proximoPiscar = performance.now() + 2500;
 
     function animar(agora) {
         requestAnimationFrame(animar);
         const dt = Math.min((agora - ultimoTempo) / 1000, 0.05);
         ultimoTempo = agora;
 
-        const dx = alvo.x - edgar.position.x;
-        const dz = alvo.z - edgar.position.z;
-        const distancia = Math.hypot(dx, dz);
-        const correndo = distancia > 0.15;
+        const dx = alvo.x - bicho.position.x;
+        const dy = alvo.y - bicho.position.y;
+        const distancia = Math.hypot(dx, dy);
+        const correndo = distancia > 0.25;
 
         if (correndo) {
-            const velocidade = Math.min(3.2, 0.8 + distancia * 1.2);
-            edgar.position.x += (dx / distancia) * velocidade * dt;
-            edgar.position.z += (dz / distancia) * velocidade * dt;
-            const anguloAlvo = Math.atan2(dx, dz);
-            let diff = anguloAlvo - anguloAtual;
-            while (diff > Math.PI) diff -= Math.PI * 2;
-            while (diff < -Math.PI) diff += Math.PI * 2;
-            anguloAtual += diff * Math.min(1, dt * 10);
-            edgar.rotation.y = anguloAtual;
-            tempoCorrida += dt * (6 + velocidade * 2.5);
+            const velocidade = Math.min(5, 1.2 + distancia * 1.5);
+            bicho.position.x += (dx / distancia) * velocidade * dt;
+            bicho.position.y += (dy / distancia) * velocidade * dt;
+            tempoCorrida += dt * (8 + velocidade * 2);
             const balanco = Math.sin(tempoCorrida);
-            pernaEsq.rotation.x = balanco * 0.9;
-            pernaDir.rotation.x = -balanco * 0.9;
-            bracoEsq.rotation.x = -balanco * 0.8;
-            bracoDir.rotation.x = balanco * 0.8;
-            edgar.position.y = Math.abs(Math.sin(tempoCorrida)) * 0.08;
-            edgar.rotation.x = 0.12;
+            bracoEsq.rotation.z = balanco * 0.9 + 0.4;
+            bracoDir.rotation.z = -balanco * 0.9 - 0.4;
+            peEsq.rotation.x = balanco * 0.9;
+            peDir.rotation.x = -balanco * 0.9;
+            // Pula enquanto corre e inclina para o lado do movimento
+            // (o pulo é só visual, no corpo, para não empurrar a posição)
+            corpo.position.y = Math.abs(Math.sin(tempoCorrida)) * 0.08;
+            bicho.rotation.z = Math.max(-0.25, Math.min(0.25, -dx * 0.08));
+            corpo.scale.set(1, 1.05, 0.85);
         } else {
-            pernaEsq.rotation.x *= 0.85;
-            pernaDir.rotation.x *= 0.85;
-            bracoEsq.rotation.x *= 0.85;
-            bracoDir.rotation.x *= 0.85;
-            edgar.position.y *= 0.85;
-            edgar.rotation.x *= 0.85;
+            bracoEsq.rotation.z *= 0.85;
+            bracoDir.rotation.z *= 0.85;
+            peEsq.rotation.x *= 0.85;
+            peDir.rotation.x *= 0.85;
+            corpo.position.y *= 0.85;
+            bicho.rotation.z *= 0.85;
             // Respiração parado
-            corpo.scale.y = 1 + Math.sin(agora / 500) * 0.02;
+            corpo.scale.y = 1.05 + Math.sin(agora / 500) * 0.03;
         }
 
-        anel.position.x = alvo.x;
-        anel.position.z = alvo.z;
-        const pulso = 1 + Math.sin(agora / 300) * 0.1;
-        anel.scale.set(pulso, pulso, 1);
+        // Pisca de vez em quando: esmaga os olhos por um instante
+        if (agora > proximoPiscar) {
+            bicho.scale.y = 0.92;
+            proximoPiscar = agora + 2200 + Math.random() * 2000;
+        } else {
+            bicho.scale.y += (1 - bicho.scale.y) * Math.min(1, dt * 12);
+        }
+        // Antena balança
+        bolinha.position.x = 0.1 + Math.sin(agora / 400) * 0.05;
 
         renderer.render(scene, camera);
     }

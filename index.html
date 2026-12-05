@@ -18,6 +18,7 @@
 
 </head>
 <body style="overflow-x: hidden;"> 
+    <canvas id="bichinho-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1200;" aria-label="Bichinho 3D perseguindo o mouse por todo o site"></canvas>
     
     <header id="navbar">
         <div class="container nav-container">
@@ -66,19 +67,6 @@
                         <img src="assets/images/EU.gif" alt="Edgar Peixoto" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Edgar+Peixoto&background=4f46e5&color=fff&size=500';">
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section id="mini-edgar" class="section-padding bg-alt">
-            <div class="container">
-                <div class="section-header reveal">
-                    <h2>Mini Edgar</h2>
-                    <p>Eu criança, em 3D. Mova o mouse (ou o dedo, no celular) e veja o mini Edgar correr atrás dele.</p>
-                </div>
-                <div class="reveal" style="border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,23,42,0.08);">
-                    <canvas id="mini-edgar-canvas" style="display: block; width: 100%; height: 340px; touch-action: none; cursor: crosshair;" aria-label="Mini Edgar em 3D correndo atrás do mouse"></canvas>
-                </div>
-                <p id="mini-edgar-fallback" style="display: none; margin-top: 12px; text-align: center;">Não consegui carregar o mini Edgar 3D agora. Verifique sua conexão e recarregue a página.</p>
             </div>
         </section>
 
