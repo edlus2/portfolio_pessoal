@@ -1,6 +1,6 @@
 🚀 Portfólio Profissional | Edgar Peixoto
 
-Bem-vindo ao repositório do meu portfólio pessoal. Este projeto foi desenvolvido para centralizar a minha jornada académica, competências técnicas e projetos que unem o mundo do software ao universo maker.
+Bem-vindo ao repositório do meu portfólio pessoal. Este projeto foi desenvolvido para centralizar a minha jornada acadêmica, competências técnicas e projetos que unem o mundo do software ao universo maker.
 
 👨‍💻 Sobre Mim
 
@@ -8,15 +8,15 @@ Sou Edgar Peixoto, Analista de Sistemas e Engenheiro de Software em formação. 
 
 🛠️ Tecnologias Utilizadas
 
-Web Development
+Web Development: HTML, CSS, JavaScript.
 
-Indústria e Gestão
+Indústria e Gestão: SAP, SharePoint, Excel, Dashboards.
 
-Maker & Game Dev
+Maker & Game Dev: Unity, C#, Godot, Impressão 3D.
 
 ✨ Funcionalidades do Projeto
 
-Design Responsivo: Adaptado para telemóveis, tablets e desktops.
+Design Responsivo: Adaptado para celulares, tablets e desktops.
 
 SEO Otimizado: Configurado com Meta Tags, sitemap.xml e robots.txt.
 
@@ -26,7 +26,13 @@ Animações Fluidas: Utilização de Scroll Reveal para uma experiência de nave
 
 📂 Estrutura do Repositório
 
-index.html: Estrutura principal, estilos e lógica (Single File App).
+index.html: Estrutura principal da página.
+
+css/style.css: Estilos do site.
+
+js/main.js: Menu mobile, scroll reveal, filtro de projetos e formulário de contato.
+
+assets/: Imagens e ícones.
 
 sitemap.xml: Mapa do site para indexação em motores de busca.
 
@@ -36,13 +42,13 @@ robots.txt: Instruções de rastreio para bots.
 
 🔗 Live Demo
 
-Pode visualizar o portfólio online aqui: Link para o seu portfólio
+Pode visualizar o portfólio online aqui: https://edlus2.github.io/portfolio_pessoal/
 
-✉️ Contacto
+✉️ Contato
 
 LinkedIn: linkedin.com/in/edgarpeixoto
 
-E-mail: edgar.ludis2@gmail.com
+E-mail: edgar.peixoto@gmail.com
 
 GitHub: @edlus2
 
