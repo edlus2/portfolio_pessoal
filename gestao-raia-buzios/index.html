@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Gestão e análise industrial de projetos: verificação em planilhas Excel, cronogramas, avanço físico, KPIs e relatórios." />
+    <title>Gestão de Projetos Raia / Búzios — Edgar Peixoto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f8fafc; --surface:#ffffff; --surface-2:#f1f5f9;
+        --ink:#0f172a; --ink-soft:#475569; --muted:#64748b; --line:#e2e8f0;
+        --accent:#16a34a; --accent-deep:#166534; --accent-soft:#dcfce7;
+        --radius:14px; --shadow:0 18px 40px rgba(15,23,42,.10);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f172a; --surface:#1e293b; --surface-2:#162032;
+          --ink:#f1f5f9; --ink-soft:#cbd5e1; --muted:#94a3b8; --line:#334155;
+          --accent-soft:#1e293b; --shadow:0 18px 40px rgba(0,0,0,.45);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.05rem;line-height:1.6}
+      a{color:var(--accent-deep)}
+      @media (prefers-color-scheme: dark){ a{color:var(--accent)} }
+      h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.15;margin:0}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+      .topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+      .topbar .wrap{display:flex;align-items:center;gap:8px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+      .brand{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.06em;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
+      .brand span{color:var(--accent)}
+      .topbar nav{display:flex;gap:2px;flex-wrap:wrap}
+      .topbar nav a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center}
+      .topbar nav a:hover{background:var(--surface-2);color:var(--ink)}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:11px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s ease, filter .15s ease}
+      .btn:active{transform:translateY(1px)}
+      .btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(15,23,42,.25)}
+      .btn-accent:hover{filter:brightness(1.1)}
+      .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+      .btn-ghost:hover{border-color:var(--accent)}
+      .hero{padding:52px 0 26px}
+      .tag{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--accent);color:var(--accent-deep);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:var(--surface)}
+      @media (prefers-color-scheme: dark){ .tag{color:var(--accent)} }
+      .hero h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;margin:18px 0 6px}
+      .hero .lema{font-size:clamp(1.1rem,2.4vw,1.35rem);font-weight:700;color:var(--accent-deep);margin:0 0 14px}
+      @media (prefers-color-scheme: dark){ .hero .lema{color:var(--accent)} }
+      .hero p.lead{font-size:1.15rem;color:var(--ink-soft);margin:0 0 26px;max-width:42rem}
+      .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+      section{padding:44px 0}
+      .sec-head{max-width:44rem;margin-bottom:28px}
+      .sec-head h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:10px}
+      .sec-head p{color:var(--ink-soft);margin:0;font-size:1.08rem}
+      .sec-head .rule{width:64px;height:4px;border-radius:2px;background:var(--accent);margin-bottom:16px}
+      .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+      .card .ic{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-deep);margin-bottom:12px;font-size:1.5rem;font-weight:800}
+      @media (prefers-color-scheme: dark){ .card .ic{color:var(--accent)} }
+      .card h3{font-size:1.15rem;margin-bottom:6px}
+      .card p{margin:0;color:var(--ink-soft);font-size:.98rem}
+      .note{background:var(--surface);border:1.5px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin-top:26px}
+      .note h3{color:var(--accent-deep);margin-bottom:6px}
+      @media (prefers-color-scheme: dark){ .note h3{color:var(--accent)} }
+      .note p{margin:0;color:var(--ink-soft)}
+      .cta-final{background:var(--surface-2);border-top:1px solid var(--line);text-align:center}
+      .cta-final h2{margin-bottom:10px}
+      .cta-final p{color:var(--ink-soft);margin:0 0 22px}
+      .cta-final .hero-ctas{justify-content:center}
+      footer{background:var(--ink);color:#cbd5e1;padding:34px 0}
+      footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+      footer .fbrand{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:.08em;color:#fff;font-size:1.15rem}
+      footer p{margin:4px 0 0;font-size:.95rem;color:#94a3b8;max-width:30rem}
+      footer nav{display:flex;gap:8px;flex-wrap:wrap}
+      footer nav a{color:#fff;text-decoration:none;font-weight:600;border:1.5px solid #334155;border-radius:10px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+      footer nav a:hover{background:#1e293b}
+      /* tabela estilo planilha */
+      .sheet-wrap{overflow-x:auto;margin-top:26px}
+      .sheet{width:100%;border-collapse:collapse;background:var(--surface);font-size:.98rem;min-width:560px;box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+      .sheet caption{text-align:left;font-weight:700;padding:12px 14px;background:var(--accent);color:#fff}
+      .sheet th{background:var(--accent-deep);color:#fff;text-align:left;padding:11px 14px;font-weight:700}
+      .sheet td{border:1px solid var(--line);padding:11px 14px}
+      .sheet tr:nth-child(even) td{background:var(--surface-2)}
+      .bar{height:10px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;min-width:110px}
+      .bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+      .pill{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 11px;border-radius:999px}
+      .pill-ok{background:#dcfce7;color:#166534}
+      .pill-run{background:#dbeafe;color:#1e40af}
+      .pill-warn{background:#fef3c7;color:#92400e}
+      @media (prefers-color-scheme: dark){ .pill-ok{background:#14532d;color:#bbf7d0} .pill-run{background:#1e3a8a;color:#bfdbfe} .pill-warn{background:#78350f;color:#fde68a} }
+      .sheet-note{font-size:.9rem;color:var(--muted);margin-top:10px}
+      @media (max-width:900px){ .cards{grid-template-columns:1fr 1fr} }
+      @media (max-width:620px){ .cards{grid-template-columns:1fr} section{padding:34px 0} .hero{padding-top:34px} }
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="../">EDGAR<span>PEIXOTO</span></a>
+        <nav aria-label="Navegação">
+          <a href="../">← Voltar ao portfólio</a>
+          <a href="#o-que-eu-faco">O que eu faço</a>
+          
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <span class="tag">Gestão Industrial · Excel</span>
+          <h1>Gestão de Projetos Raia / Búzios</h1>
+          
+          <p class="lead">Análise industrial de projetos na prática: verificação e conferência em planilhas Excel, organização de cronogramas, controle de avanço físico, indicadores e relatórios. É o trabalho de transformar dados de campo em decisões — com tudo conferido, registrado e fácil de acompanhar.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-accent" href="../#contato">Falar sobre um projeto</a>
+            <a class="btn btn-ghost" href="../">← Voltar ao portfólio</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="o-que-eu-faco">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule" aria-hidden="true"></div>
+            <h2>O que eu faço</h2>
+            <p>O que está incluído na rotina de gestão e análise dos projetos:</p>
+          </div>
+          <div class="cards">
+            <div class="card"><div class="ic" aria-hidden="true">✓</div><h3>Verificação em planilhas</h3><p>Conferência de dados em Excel: fórmulas, vínculos e consistência das informações antes de qualquer relatório.</p></div>
+            <div class="card"><div class="ic" aria-hidden="true">▦</div><h3>Cronogramas organizados</h3><p>Planejamento das etapas, prazos e dependências, com o andamento atualizado e visível para toda a equipe.</p></div>
+            <div class="card"><div class="ic" aria-hidden="true">▮</div><h3>Avanço físico</h3><p>Controle do percentual executado de cada etapa, comparado com o planejado, para ver desvios logo no início.</p></div>
+            <div class="card"><div class="ic" aria-hidden="true">↗</div><h3>KPIs e relatórios</h3><p>Indicadores de desempenho e relatórios claros para acompanhar o projeto e apoiar a tomada de decisão.</p></div>
+            <div class="card"><div class="ic" aria-hidden="true">≡</div><h3>Padronização</h3><p>Modelos de planilha e de documento sempre iguais, para que qualquer pessoa da equipe encontre a informação rápido.</p></div>
+            <div class="card"><div class="ic" aria-hidden="true">✉</div><h3>Comunicação com a equipe</h3><p>Registro e compartilhamento do andamento com os responsáveis de cada frente, sem informação perdida.</p></div>
+          </div>
+          
+          <div class="sheet-wrap">
+            <table class="sheet">
+              <caption>Planilha de controle — avanço físico do projeto</caption>
+              <thead>
+                <tr><th>Etapa do projeto</th><th>Avanço</th><th>Status</th><th>Responsável</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Fundação e estrutura</td><td><div class="bar"><i style="width:100%"></i></div> 100%</td><td><span class="pill pill-ok">Concluído</span></td><td>Equipe de campo</td></tr>
+                <tr><td>Montagem mecânica</td><td><div class="bar"><i style="width:75%"></i></div> 75%</td><td><span class="pill pill-run">Em andamento</span></td><td>Equipe de montagem</td></tr>
+                <tr><td>Instalações elétricas</td><td><div class="bar"><i style="width:45%"></i></div> 45%</td><td><span class="pill pill-run">Em andamento</span></td><td>Equipe elétrica</td></tr>
+                <tr><td>Testes e comissionamento</td><td><div class="bar"><i style="width:10%"></i></div> 10%</td><td><span class="pill pill-warn">Atenção</span></td><td>Equipe de testes</td></tr>
+              </tbody>
+            </table>
+            <p class="sheet-note">Exemplo do formato da planilha — os dados são ilustrativos e mostram como organizo o acompanhamento de um projeto.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="cta-final">
+        <div class="wrap">
+          <h2>Gostou do projeto?</h2>
+          <p>Quer saber mais detalhes ou conversar sobre uma parceria? Fale comigo pelo portfólio.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-accent" href="../#contato">Entrar em contato</a>
+            <a class="btn btn-ghost" href="../">← Voltar ao portfólio</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <span class="fbrand">EDGAR PEIXOTO</span>
+          <p>Gestão industrial de projetos: planilhas, cronogramas e controle de avanço físico.</p>
+        </div>
+        <nav>
+          <a href="../">Portfólio</a>
+          <a href="https://github.com/edlus2" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/edgarpeixoto/" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
