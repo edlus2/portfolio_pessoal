@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de Aprendizado | Edgar Peixoto</title>
+    <meta name="description" content="Diário de Aprendizado de Edgar Peixoto — o que estou construindo e aprendendo, dia a dia, com busca e todas as entradas.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="shortcut icon" href="../assets/icons/icon.png" type="image/x-icon">
+
+    <style>
+        /* --- Diário: só o que é específico desta página --- */
+        .diario-topo { padding: 140px 0 0; }
+        .voltar-link { text-decoration: none; color: var(--accent); font-weight: 700; font-size: 0.95rem; }
+        .voltar-link:hover { text-decoration: underline; }
+        .diario-busca { max-width: 640px; margin: 0 auto 20px; }
+        .diario-busca input {
+            width: 100%; background: var(--surface); border: 1px solid var(--border);
+            padding: 16px 20px; border-radius: 12px; outline: none; font-family: inherit;
+            font-size: 1rem; color: var(--text-main); transition: var(--transition);
+        }
+        .diario-busca input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+        .diario-contador { text-align: center; color: var(--text-dim); font-size: 0.95rem; margin-bottom: 40px; }
+        .diario-vazio { grid-column: 1 / -1; text-align: center; color: var(--text-dim); font-size: 1.1rem; padding: 60px 20px; }
+        .diario-paginacao { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 60px; }
+        .pagina-btn {
+            background: var(--surface); border: 1px solid var(--border); color: var(--text-dim);
+            padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: 700;
+            font-family: inherit; font-size: 0.95rem; transition: var(--transition);
+        }
+        .pagina-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .pagina-btn.ativo { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .pagina-btn:disabled { opacity: 0.4; cursor: default; }
+        .diario-rodape { margin-top: 80px; }
+    </style>
+</head>
+<body style="overflow-x: hidden;">
+    <header id="navbar">
+        <div class="container nav-container">
+            <div class="logo">EDGAR<span>PEIXOTO</span></div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../index.html#portfolio">Portfólio</a></li>
+                    <li><a href="../index.html#contato" class="nav-cta">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="diario-topo bg-alt">
+            <div class="container">
+                <a class="voltar-link" href="../index.html">← Voltar ao Portfólio</a>
+                <div class="section-header" style="margin-top: 40px;">
+                    <h2>Diário de Aprendizado</h2>
+                    <p>Todo dia um aprendizado novo — o que estou construindo e aprendendo. Use a busca para encontrar um assunto específico.</p>
+                </div>
+                <div class="diario-busca">
+                    <input type="search" id="busca" placeholder="Buscar no diário... (ex.: Alice, Unity, música)" aria-label="Buscar no diário">
+                </div>
+                <p class="diario-contador" id="contador"></p>
+            </div>
+        </section>
+
+        <section class="section-padding" style="padding-top: 60px;">
+            <div class="container">
+                <div class="blog-grid" id="lista"></div>
+                <nav class="diario-paginacao" id="paginacao" aria-label="Paginação do diário"></nav>
+                <div class="diario-rodape" style="text-align: center;">
+                    <a href="../index.html" class="btn btn-outline">← Voltar ao Portfólio</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2026 Edgar Peixoto — Diário de Aprendizado</footer>
+
+    <script src="entradas.js"></script>
+    <script src="diario.js"></script>
+</body>
+</html>

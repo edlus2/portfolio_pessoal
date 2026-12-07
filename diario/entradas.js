@@ -1,0 +1,61 @@
+// Entradas do Diário de Aprendizado — Edgar Peixoto.
+// É ESTE arquivo que recebe as entradas novas: acrescente um objeto no
+// começo do array (a mais recente fica no topo) com:
+//   data: "AAAA-MM-DD" (ISO, para ordenar e exibir),
+//   tag:  "Tema · DD/MM/AAAA" (exibida no cartão),
+//   titulo, texto, link ("Ver no GitHub").
+// A página diario/index.html lê este array, ordena por data (mais recente
+// primeiro) e renderiza os cartões com busca e paginação.
+const ENTRADAS = [
+  {
+    data: "2026-12-07",
+    tag: "Godot · 07/12/2026",
+    titulo: "Alice no navegador: correções do teste e versão web no ar",
+    texto: "Correções do teste do Edlu — modo 1 jogador, música de fundo, dado escondido com a bolsa aberta e cavaleira redesenhada do zero — e a versão web enxuta publicada em alice/jogar/, testada e funcionando no navegador.",
+    link: "https://github.com/edlus2/Game"
+  },
+  {
+    data: "2026-12-06",
+    tag: "Unity · 06/12/2026",
+    titulo: "Sobrevivência: queda de avião e noites de ataque",
+    texto: "Jogo de sobrevivência 3D no Unity: floresta após a queda do avião, coleta de recursos, construção de casa e muros e ondas de zumbis, ETs e lobos.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
+    data: "2026-12-06",
+    tag: "Godot · 06/12/2026",
+    titulo: "Arena: um AirMech Arena em 2D",
+    texto: "Jogo novo criado do zero no Godot, inspirado no AirMech Arena do Xbox 360: nave que vira mech, bases para dominar e tanques que lutam sozinhos.",
+    link: "https://github.com/edlus2/Game"
+  },
+  {
+    data: "2026-12-06",
+    tag: "Portfólio · 06/12/2026",
+    titulo: "Portfólio expandido: uma página por projeto",
+    texto: "Uma página e uma ilustração para cada projeto — Gestão Raia/Búzios, Steel Core 3D, KPI, SharePoint e os dois jogos — tudo publicado no GitHub Pages, incluindo o site completo do AirMech.",
+    link: "https://github.com/edlus2/portfolio_pessoal"
+  },
+  {
+    data: "2026-12-06",
+    tag: "Godot · 06/12/2026",
+    titulo: "Sistema de nível e bolsa nova no jogo Alice",
+    texto: "XP por vitória, +5 de HP e MP máximos por nível e a bolsa reorganizada — enviado ao GitHub.",
+    link: "https://github.com/edlus2/Game"
+  },
+  {
+    data: "2026-12-05",
+    tag: "Godot · 05/12/2026",
+    titulo: "Expansão \"Os Sete Mundos\" no Alice",
+    texto: "Seis mundos com tabuleiro próprio, chefes, chaves e Portal Final, mais a roleta visível estilo Dokapon.",
+    link: "https://github.com/edlus2/Game"
+  },
+  {
+    data: "2026-12-05",
+    tag: "Unity · 05/12/2026",
+    titulo: "Kit 3D do Vale Espelhado no AirMech",
+    texto: "Obstáculos low-poly, nave alienígena de abdução e mech, ligados ao projeto por código.",
+    link: "https://github.com/edlus2/Unity"
+  }
+];
+
+if (typeof module !== "undefined") module.exports = { ENTRADAS };
