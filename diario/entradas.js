@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-08",
+    tag: "Muse · 08/12/2026",
+    titulo: "WhatsApp conectado: o Mestre agora fala por lá também",
+    texto: "Edlu conectou o WhatsApp ao Muse e confirmou que é o mesmo assistente nos dois canais, com o mesmo contexto do Alice, do Arena, do sobrevivência, do portfólio e do diário.",
+    link: "https://github.com/edlus2/portfolio_pessoal"
+  },
+  {
     data: "2026-12-07",
     tag: "Godot · 07/12/2026",
     titulo: "Alice no navegador: correções do teste e versão web no ar",
