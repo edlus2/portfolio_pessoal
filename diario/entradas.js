@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-09",
+    tag: "Godot · 09/12/2026",
+    titulo: "Sombrio: um RPG sombrio criado do zero no Godot",
+    texto: "Jogo novo inspirado num Short do NOSTRA: Kael, o Vigia, atravessa a Vila do Vale Cinzento, a Floresta do Sussurro e a Cripta das Brasas Frias até o Senhor das Brumas — com mapa-múndi e arena pintados e sprites novos do chefe e do Kael, enviados ao GitHub.",
+    link: "https://github.com/edlus2/Game"
+  },
+  {
     data: "2026-12-08",
     tag: "Muse · 08/12/2026",
     titulo: "WhatsApp conectado: o Mestre agora fala por lá também",
