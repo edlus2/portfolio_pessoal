@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-10",
+    tag: "Godot · 10/12/2026",
+    titulo: "AirMech 3D: da v2 à v7 em um só dia",
+    texto: "Em um só dia, o AirMech 3D foi da v2 à v7: loja, batalha de lado, transformação nave↔mech, Sobrevivência, tutorial, poderes, chefe Destruidor, conquistas, torretas, 2 jogadores, clima por mapa, versus, história da campanha e desafios semanais — tudo testado e enviado ao GitHub.",
+    link: "https://github.com/edlus2/Game"
+  },
+  {
     data: "2026-12-09",
     tag: "Godot · 09/12/2026",
     titulo: "Sombrio: um RPG sombrio criado do zero no Godot",
