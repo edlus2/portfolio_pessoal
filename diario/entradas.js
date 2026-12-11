@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-11",
+    tag: "Godot · 11/12/2026",
+    titulo: "AirMech 3D: da v10 à v16 em um só dia",
+    texto: "Em um só dia, o AirMech 3D foi da v10 à v16: mapas Pântano, Estação Orbital e Cidade em Ruínas, Boss Rush, Defesa da Base, Missões da História, Captura a Bandeira, chefes e naves novas, editor de mapa avançado e duas passadas visuais (v13 e v14) — tudo testado e enviado ao GitHub.",
+    link: "https://github.com/edlus2/Game"
+  },
+  {
     data: "2026-12-10",
     tag: "Godot · 10/12/2026",
     titulo: "AirMech 3D: da v2 à v7 em um só dia",
