@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AirMech 3D — RTS/Tower Offense 3D no Godot</title>
+    <meta name="description" content="AirMech 3D: RTS/Tower Offense 3D feito no Godot 4.6 por Edgar Peixoto. Pilote a nave, transforme em mech, capture as bases e destrua a base inimiga em 6 mapas, com Sobrevivência, Boss Rush, Torneio e 2 jogadores." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #e9eef4;
+        --bg-2: #dde5ee;
+        --panel: #ffffff;
+        --panel-2: #f2f6fa;
+        --ink: #101c2c;
+        --ink-soft: #43536a;
+        --line: #c3d0de;
+        --cyan: #0899a8;
+        --cyan-strong: #0bb7c9;
+        --blue: #2563eb;
+        --orange: #e05d10;
+        --dark-panel: #0a1322;
+        --dark-panel-2: #0e1a30;
+        --on-dark: #e8f4f8;
+        --on-dark-soft: #9db8c8;
+        --shadow: 0 10px 30px rgba(16, 34, 56, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #070d18;
+          --bg-2: #0a1322;
+          --panel: #0d1830;
+          --panel-2: #101f3c;
+          --ink: #e9f2f9;
+          --ink-soft: #a3b8cc;
+          --line: #22354f;
+          --cyan: #2fd8e8;
+          --cyan-strong: #54e6f5;
+          --blue: #5b93ff;
+          --orange: #ff8a3d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.55;
+      }
+      img { max-width: 100%; display: block; }
+      h1, h2, h3, .display { font-family: "Orbitron", "Rajdhani", sans-serif; }
+      a { color: var(--cyan); }
+
+      .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* ---------- nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topnav .wrap { display: flex; align-items: center; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+      .topnav .wrap::-webkit-scrollbar { display: none; }
+      .topnav a {
+        color: var(--ink); text-decoration: none; font-weight: 600;
+        letter-spacing: .04em; text-transform: uppercase; font-size: .95rem;
+        padding: .8rem .7rem; white-space: nowrap; min-height: 2.75rem;
+        display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { color: var(--cyan); }
+      .topnav .brand { font-family: "Orbitron", sans-serif; font-weight: 900; color: var(--cyan); margin-right: auto; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background:
+          radial-gradient(60rem 30rem at 85% -10%, rgba(47, 216, 232, .16), transparent 60%),
+          linear-gradient(180deg, var(--dark-panel) 0%, var(--dark-panel-2) 100%);
+        color: var(--on-dark);
+        border-bottom: 3px solid var(--cyan);
+        overflow: hidden;
+      }
+      .hero .wrap {
+        display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.5rem;
+        align-items: center; padding-top: 3.5rem; padding-bottom: 3.5rem;
+      }
+      .hero .tag {
+        display: inline-block; border: 1px solid var(--cyan); color: var(--cyan-strong);
+        font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .85rem;
+        padding: .3rem .8rem; border-radius: 999px; margin-bottom: 1.2rem;
+      }
+      .hero h1 {
+        margin: 0 0 1rem; font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900;
+        line-height: 1.04; letter-spacing: .01em; text-transform: uppercase;
+      }
+      .hero h1 .hl { color: var(--cyan-strong); }
+      .hero p { color: var(--on-dark-soft); font-size: 1.25rem; max-width: 34rem; margin: 0 0 1.8rem; }
+      .hero p strong { color: var(--on-dark); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 3rem; padding: .7rem 1.5rem; border-radius: .5rem;
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .95rem;
+        letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+        border: 2px solid var(--cyan); cursor: pointer;
+      }
+      .btn-solid { background: var(--cyan); color: #04222a; }
+      .btn-solid:hover { background: var(--cyan-strong); border-color: var(--cyan-strong); }
+      .btn-ghost { background: transparent; color: var(--cyan-strong); }
+      .btn-ghost:hover { background: rgba(47, 216, 232, .12); }
+      .hero-fig { position: relative; }
+      .hero-fig svg { width: 100%; height: auto; border-radius: .9rem; }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-fig svg { animation: flutuar 5s ease-in-out infinite; }
+        @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+      }
+      .stat-strip { background: var(--bg-2); border-bottom: 1px solid var(--line); }
+      .stat-strip .wrap {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-top: 1.4rem; padding-bottom: 1.4rem;
+      }
+      .stat b { display: block; font-family: "Orbitron", sans-serif; font-size: 1.7rem; color: var(--cyan); line-height: 1.1; }
+      .stat span { color: var(--ink-soft); font-weight: 600; font-size: .98rem; }
+
+      /* ---------- sections ---------- */
+      section { padding: 4rem 0; }
+      section.alt { background: var(--bg-2); }
+      .sec-head { max-width: 44rem; margin-bottom: 2.2rem; }
+      .sec-head h2 { margin: 0 0 .6rem; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 900; text-transform: uppercase; }
+      .sec-head h2 .hl { color: var(--cyan); }
+      .sec-head p { margin: 0; color: var(--ink-soft); font-size: 1.15rem; }
+
+      .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+      .step {
+        background: var(--panel); border: 1px solid var(--line); border-radius: .9rem;
+        padding: 1.3rem 1.2rem; box-shadow: var(--shadow);
+      }
+      .step .num {
+        font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 1.9rem; color: var(--cyan);
+        display: block; margin-bottom: .4rem;
+      }
+      .step h3 { margin: 0 0 .4rem; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .03em; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
+
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: .9rem;
+        padding: 1.2rem 1.3rem; box-shadow: var(--shadow);
+      }
+      .card h3 { margin: 0 0 .35rem; font-size: 1.05rem; text-transform: uppercase; }
+      .card p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .card .tag2 { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin-bottom: .5rem; }
+      .card .novo { color: var(--orange); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: .5rem; }
+      .card.featured { border: 2px solid var(--cyan); }
+
+      .ships { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .ship {
+        background: var(--panel); border: 1px solid var(--line); border-radius: .9rem;
+        padding: 1.2rem 1.3rem; box-shadow: var(--shadow);
+      }
+      .ship h3 { margin: 0 0 .2rem; font-size: 1.1rem; text-transform: uppercase; }
+      .ship .preco { font-family: "Orbitron", sans-serif; font-weight: 700; color: var(--cyan); font-size: 1rem; }
+      .ship p { margin: .4rem 0 0; color: var(--ink-soft); font-size: 1rem; }
+      .ship .novo { color: var(--orange); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+
+      .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+      .control {
+        background: var(--panel); border: 1px solid var(--line); border-radius: .9rem;
+        padding: 1.1rem 1.2rem; display: flex; align-items: center; gap: 1rem;
+      }
+      kbd {
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: .95rem;
+        background: var(--dark-panel); color: var(--cyan-strong);
+        border: 1px solid #2b4a68; border-bottom-width: 3px; border-radius: .45rem;
+        padding: .45rem .7rem; white-space: nowrap;
+      }
+      .control span { font-weight: 600; }
+
+      .bosses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .boss {
+        background: var(--dark-panel); color: var(--on-dark); border-radius: 1rem;
+        padding: 1.4rem 1.5rem; border: 1px solid #1d3a52;
+      }
+      .boss h3 { margin: 0 0 .3rem; font-size: 1.15rem; text-transform: uppercase; color: var(--cyan-strong); }
+      .boss p { margin: 0; color: var(--on-dark-soft); }
+      .boss .hp { font-family: "Orbitron", sans-serif; font-weight: 700; color: var(--on-dark); }
+
+      .progress-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .prog { background: var(--panel); border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.6rem; box-shadow: var(--shadow); }
+      .prog h3 { margin: 0 0 1rem; font-size: 1.15rem; text-transform: uppercase; }
+      .prog ul { list-style: none; margin: 0; padding: 0; }
+      .prog li { padding: .55rem 0 .55rem 2rem; position: relative; font-weight: 500; border-bottom: 1px solid var(--line); }
+      .prog li:last-child { border-bottom: 0; }
+      .prog li small { display: block; color: var(--ink-soft); font-weight: 500; }
+      .prog.done li::before {
+        content: "✓"; position: absolute; left: 0; top: .5rem;
+        width: 1.35rem; height: 1.35rem; border-radius: 50%;
+        background: var(--cyan); color: #04222a; font-weight: 900; font-size: .85rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .prog.next li::before {
+        content: "→"; position: absolute; left: .15rem; top: .55rem; color: var(--orange); font-weight: 900;
+      }
+
+      footer { background: var(--dark-panel); color: var(--on-dark-soft); padding: 2.4rem 0; border-top: 3px solid var(--cyan); }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+      footer strong { color: var(--on-dark); font-family: "Orbitron", sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+      footer p { margin: 0; }
+
+      @media (max-width: 56rem) {
+        .hero .wrap { grid-template-columns: 1fr; padding-top: 2.4rem; padding-bottom: 2.4rem; }
+        .stat-strip .wrap { grid-template-columns: repeat(2, 1fr); }
+        .loop, .controls { grid-template-columns: repeat(2, 1fr); }
+        .cards, .ships, .bosses { grid-template-columns: 1fr 1fr; }
+        .progress-cols { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 34rem) {
+        .loop, .controls, .cards, .ships, .bosses { grid-template-columns: 1fr; }
+        section { padding: 3rem 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav" aria-label="Seções do site">
+      <div class="wrap">
+        <a class="brand" href="#topo">AirMech 3D</a>
+        <a href="../" title="Voltar ao portfólio">← Portfólio</a>
+        <a href="#como-jogar">Como jogar</a>
+        <a href="#modos">Modos</a>
+        <a href="#naves">Naves</a>
+        <a href="#mapas">Mapas</a>
+        <a href="#progresso">Progresso</a>
+        <a href="https://github.com/edlus2/Game" target="_blank" rel="noopener" title="Repositório do jogo no GitHub">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="topo">
+      <div class="wrap">
+        <div>
+          <span class="tag">RTS / Tower Offense 3D · Godot 4.6 · v10</span>
+          <h1>Voe. Pouse.<br /><span class="hl">Domine.</span></h1>
+          <p>
+            Um <strong>RTS/Tower Offense 3D</strong> no estilo AirMech: você pilota
+            uma nave que vira mech, cruza o mapa voando, pousa para
+            <strong>capturar as bases neutras</strong> e avança com suas tropas
+            até destruir a <strong>base inimiga</strong> — antes que destruam a sua.
+            Campanha em 6 mapas, Sobrevivência com chefes, Boss Rush, Torneio
+            e 2 jogadores no mesmo PC.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#modos">Ver os modos</a>
+            <a class="btn btn-ghost" href="#naves">Ver as naves</a>
+          </div>
+        </div>
+        <div class="hero-fig">
+          <svg viewBox="0 0 460 300" role="img" aria-label="Batalha de lado do AirMech 3D: base azul à esquerda, base vermelha à direita, nave voando e mech no chão">
+            <defs>
+              <linearGradient id="ceu3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1322"/><stop offset="1" stop-color="#1d4e6e"/></linearGradient>
+              <linearGradient id="chao3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7a44"/><stop offset="1" stop-color="#1e4d24"/></linearGradient>
+            </defs>
+            <rect width="460" height="300" fill="url(#ceu3d)"/>
+            <g fill="#ffffff" opacity="0.7"><circle cx="60" cy="30" r="2"/><circle cx="150" cy="18" r="2"/><circle cx="260" cy="34" r="2"/><circle cx="380" cy="24" r="2"/><circle cx="420" cy="48" r="2"/></g>
+            <path d="M0 210 L460 210 L460 300 L0 300 Z" fill="url(#chao3d)"/>
+            <path d="M0 210 L460 210 L460 218 L0 218 Z" fill="#5da864"/>
+            <g>
+              <rect x="28" y="150" width="64" height="60" rx="6" fill="#2563eb"/>
+              <rect x="42" y="128" width="36" height="26" rx="4" fill="#1d4ed8"/>
+              <circle cx="60" cy="141" r="7" fill="#2fd8e8"/>
+              <text x="60" y="240" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">SUA BASE</text>
+            </g>
+            <g>
+              <rect x="368" y="150" width="64" height="60" rx="6" fill="#dc2626"/>
+              <rect x="382" y="128" width="36" height="26" rx="4" fill="#b91c1c"/>
+              <circle cx="400" cy="141" r="7" fill="#fca5a5"/>
+              <text x="400" y="240" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">BASE INIMIGA</text>
+            </g>
+            <g>
+              <rect x="205" y="180" width="50" height="30" rx="5" fill="#64748b"/>
+              <circle cx="230" cy="172" r="10" fill="#94a3b8"/>
+              <text x="230" y="232" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">BASE NEUTRA</text>
+            </g>
+            <g>
+              <path d="M120 78 L168 78 L156 96 L132 96 Z" fill="#2fd8e8"/>
+              <circle cx="144" cy="72" r="8" fill="#e8f4f8"/>
+              <text x="144" y="120" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#9db8c8">NAVE</text>
+            </g>
+            <g>
+              <rect x="300" y="176" width="24" height="34" rx="5" fill="#334155"/>
+              <rect x="292" y="176" width="8" height="18" rx="3" fill="#475569"/>
+              <rect x="316" y="176" width="8" height="18" rx="3" fill="#475569"/>
+              <circle cx="312" cy="170" r="9" fill="#64748b"/>
+              <text x="312" y="232" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">MECH</text>
+            </g>
+            <g fill="#2fd8e8"><circle cx="180" cy="196" r="4"/><circle cx="196" cy="202" r="4"/><circle cx="212" cy="198" r="4"/></g>
+            <g fill="#f87171"><circle cx="330" cy="198" r="4"/><circle cx="346" cy="202" r="4"/></g>
+            <text x="230" y="282" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#e8f4f8" letter-spacing="2">BATALHA DE LADO · NAVE ↔ MECH</text>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="stat-strip">
+      <div class="wrap">
+        <div class="stat"><b>9</b><span>naves jogáveis</span></div>
+        <div class="stat"><b>13</b><span>tropas para invocar</span></div>
+        <div class="stat"><b>6</b><span>mapas de campanha</span></div>
+        <div class="stat"><b>14</b><span>conquistas e troféus</span></div>
+      </div>
+    </div>
+
+    <!-- ============ COMO JOGAR ============ -->
+    <section id="como-jogar">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Como se <span class="hl">joga</span></h2>
+          <p>Domine o mapa base por base. A nave voa rápido e ataca de longe; o mech anda no chão e é o único que captura.</p>
+        </div>
+        <div class="loop">
+          <div class="step"><span class="num">01</span><h3>Pilote a nave</h3><p>Mova com WASD, suba e desça com W/S. A nave voa, atira sozinha e atravessa o mapa rápido.</p></div>
+          <div class="step"><span class="num">02</span><h3>Vire mech</h3><p>Com ESPAÇO, pouse e vire mech. Só o mech captura bases: fique parado 5 s sobre uma base neutra.</p></div>
+          <div class="step"><span class="num">03</span><h3>Invoque tropas</h3><p>Use as cartas do deck (teclas 1/2/3) com energia: soldados, tanques, artilharia, drones e até bombardeiros.</p></div>
+          <div class="step"><span class="num">04</span><h3>Destrua a base</h3><p>Cada base neutra gera mais energia. Avance com tudo e destrua a base inimiga antes que destruam a sua.</p></div>
+        </div>
+        <div class="controls">
+          <div class="control"><kbd>W A S D</kbd><span>Mover a nave</span></div>
+          <div class="control"><kbd>ESPAÇO</kbd><span>Transformar nave ↔ mech</span></div>
+          <div class="control"><kbd>1 2 3</kbd><span>Lançar tropas do deck</span></div>
+          <div class="control"><kbd>Q E F</kbd><span>Poderes: míssil, escudo, reparo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODOS ============ -->
+    <section class="alt" id="modos">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Modos de <span class="hl">jogo</span></h2>
+          <p>Onze jeitos de jogar — sozinho contra a IA, com um amigo no mesmo PC ou contra ele.</p>
+        </div>
+        <div class="cards">
+          <div class="card featured"><span class="tag2">Campanha</span><h3>Campanha — 6 mapas</h3><p>Reconquiste as seis terras contra a General Vermelha: Planície, Deserto, Neve, Vulcão, Selva e o Pântano, com história antes de cada mapa e final ao vencer o último.</p></div>
+          <div class="card"><span class="tag2">Rápido</span><h3>Batalha Rápida</h3><p>Uma batalha só, em qualquer mapa já desbloqueado, contra a IA na dificuldade que você escolher.</p></div>
+          <div class="card"><span class="tag2">Ondas</span><h3>Sobrevivência</h3><p>Defenda a sua base de 10 ondas de inimigos — com o chefe Destruidor na onda 10, a Rainha na 15 e o Titã na 20. Depois, modo infinito.</p></div>
+          <div class="card"><span class="novo">Novo na v10</span><h3>Boss Rush</h3><p>Só chefes, um atrás do outro: Destruidor, Rainha da Colmeia e Titã de Aço. Cura parcial entre as lutas; vencer os 3 paga +300 moedas e a conquista lendária.</p></div>
+          <div class="card"><span class="tag2">Liga</span><h3>Torneio</h3><p>Cinco batalhas em sequência contra a IA, com dificuldade crescente. Vencer as 5 paga +500 moedas e o título de Campeão do Torneio.</p></div>
+          <div class="card"><span class="tag2">2 jogadores</span><h3>Versus local</h3><p>P1 (base da esquerda) contra P2 (base da direita) no mesmo PC. Cada um com sua energia, suas tropas e sua nave.</p></div>
+          <div class="card"><span class="tag2">2 jogadores</span><h3>Cooperativo</h3><p>P1 e P2 defendem juntos a base da esquerda contra a IA, com energia compartilhada e a câmera abrindo para caber os dois.</p></div>
+          <div class="card"><span class="novo">Novo na v10</span><h3>Sobrevivência 2P</h3><p>O Sobrevivência com 2 jogadores no mesmo PC: os dois defendem a base contra as ondas, e a tela de fim mostra quem deu mais dano.</p></div>
+          <div class="card"><span class="tag2">Disputa</span><h3>Rei da Colina</h3><p>Segure a base central fortificada por 60 s acumulados para vencer — vale sozinho contra a IA e no versus 2P.</p></div>
+          <div class="card"><span class="tag2">Livre</span><h3>Treino / Sandbox</h3><p>Mapa aberto sem inimigo e sem derrota: energia infinita, tropas de teste e poderes sem cooldown.</p></div>
+          <div class="card"><span class="tag2">Criação</span><h3>Editor de Mapa</h3><p>Monte o seu mapa: tema, número de bases neutras, dificuldade da IA e Rei da Colina — e jogue nele contra a IA.</p></div>
+          <div class="card"><span class="tag2">Progressão</span><h3>Loja, conquistas e patentes</h3><p>Moedas por vitória, missões diárias, desafios semanais, 14 conquistas, patentes de Recruta a Lenda, upgrades permanentes da nave e skins — 3 delas só por conquista.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NAVES ============ -->
+    <section id="naves">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>As <span class="hl">naves</span></h2>
+          <p>Nove naves na loja, compradas com as moedas ganhas em batalha. Cada uma muda velocidade, HP, dano e cadência de ataque.</p>
+        </div>
+        <div class="ships">
+          <div class="ship"><h3>Falcão</h3><span class="preco">Inicial</span><p>Nave padrão, equilibrada em tudo.</p></div>
+          <div class="ship"><h3>Vespa</h3><span class="preco">180 moedas</span><p>Veloz demais, mas frágil e com dano menor.</p></div>
+          <div class="ship"><h3>Trovão</h3><span class="preco">300 moedas</span><p>Muito rápida, ataque mais veloz, mas frágil.</p></div>
+          <div class="ship"><h3>Titã</h3><span class="preco">500 moedas</span><p>Lenta e pesada, mas aguenta tudo e bate forte.</p></div>
+          <div class="ship"><h3>Colosso</h3><span class="preco">700 moedas</span><p>Uma fortaleza voadora. Lenta, ataca devagar, destrói tudo.</p></div>
+          <div class="ship"><h3>Fênix</h3><span class="preco">900 moedas</span><p>Regenera HP devagar. Equilibrada, com tons de fogo.</p></div>
+          <div class="ship"><h3>Sentinela</h3><span class="preco">1100 moedas</span><p>Blindada e com escudo passivo (−10% do dano). Lenta.</p></div>
+          <div class="ship"><span class="novo">Novo na v10</span><h3>Relâmpago</h3><span class="preco">1200 moedas</span><p>A nave mais rápida do jogo: vel +90%, ataque rápido, mas HP −30%.</p></div>
+          <div class="ship"><span class="novo">Novo na v10</span><h3>Fortaleza</h3><span class="preco">1500 moedas</span><p>A maior blindagem do jogo: HP +150% e dano +30%, mas vel −60%.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAPAS ============ -->
+    <section class="alt" id="mapas">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Os <span class="hl">mapas</span></h2>
+          <p>Seis terras para reconquistar, uma mais difícil que a outra — cada uma com tema, clima e música próprios.</p>
+        </div>
+        <div class="cards">
+          <div class="card"><span class="tag2">Mapa 1</span><h3>Planície</h3><p>Grama verde e céu limpo. A primeira batalha da reconquista.</p></div>
+          <div class="card"><span class="tag2">Mapa 2</span><h3>Deserto</h3><p>Areia, cactos e vento quente. A IA fica mais rápida.</p></div>
+          <div class="card"><span class="tag2">Mapa 3</span><h3>Neve</h3><p>Neve caindo, pinheiros e cristais de gelo.</p></div>
+          <div class="card"><span class="tag2">Mapa 4</span><h3>Vulcão</h3><p>Cinzas, brasas e poças de lava. O Destruidor aparece por aqui.</p></div>
+          <div class="card"><span class="tag2">Mapa 5</span><h3>Selva</h3><p>Chuva, folhas e ruínas antigas. A IA ataca sem parar.</p></div>
+          <div class="card featured"><span class="novo">Novo na v10 · Mapa 6</span><h3>Pântano</h3><p>Verde escuro, névoa baixa, poças com brilho, árvores retorcidas e ruínas afundadas. A General se esconde aqui — e a IA é a mais forte da campanha.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHEFES ============ -->
+    <section id="chefes">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Os <span class="hl">chefes</span></h2>
+          <p>Três chefes gigantes no Sobrevivência — e os três em sequência no Boss Rush.</p>
+        </div>
+        <div class="bosses">
+          <div class="boss"><h3>Destruidor</h3><p class="hp">HP 800 · onda 10</p><p>O primeiro chefe: lento, pesado e com escolta. Derrotá-lo libera a skin Caçador.</p></div>
+          <div class="boss"><h3>Rainha da Colmeia</h3><p class="hp">HP 600 · onda 15</p><p>Rápida e roxa: invoca 3 drones a cada 15 s.</p></div>
+          <div class="boss"><h3>Titã de Aço</h3><p class="hp">HP 1200 · onda 20</p><p>Enorme e lento, com dano 40 — e o míssil teleguiado dá só metade do dano nele.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRESSO ============ -->
+    <section class="alt" id="progresso">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Progresso do <span class="hl">projeto</span></h2>
+          <p>O jogo está sendo feito no Godot 4.6, versão por versão. O que já existe de verdade — e o que vem a seguir:</p>
+        </div>
+        <div class="progress-cols">
+          <div class="prog done">
+            <h3>Pronto (v1 – v10)</h3>
+            <ul>
+              <li>Batalha de lado com transformação nave ↔ mech <small>ESPAÇO transforma; só o mech captura</small></li>
+              <li>Campanha em 6 mapas com história e final <small>do Mapa 1 - Planície ao Mapa 6 - Pântano</small></li>
+              <li>Sobrevivência com 10 ondas + infinito e 3 chefes</li>
+              <li>Boss Rush, Torneio de 5 rodadas e Rei da Colina</li>
+              <li>Versus, cooperativo e Sobrevivência 2P no mesmo PC</li>
+              <li>Loja com 9 naves, 13 tropas, 11 skins e melhorias <small>moedas, missões diárias e desafios semanais</small></li>
+              <li>14 conquistas, patentes de Recruta a Lenda, estatísticas locais</li>
+              <li>Editor de mapa, modo treino, opções e mini-mapa clicável</li>
+              <li>Clima e música próprios por mapa, tudo sintetizado por código</li>
+            </ul>
+          </div>
+          <div class="prog next">
+            <h3>Próximos passos</h3>
+            <ul>
+              <li>Testar jogando no computador e equilibrar preços e dificuldade</li>
+              <li>Versão web jogável no navegador</li>
+              <li>Ranking local de vitórias e ondas</li>
+              <li>Mais mapas e chefes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>AirMech 3D</strong> — RTS/Tower Offense 3D em desenvolvimento.</p>
+        <p>Criado por Edgar Peixoto · Feito no Godot 4.6 · <a href="https://github.com/edlus2/Game" target="_blank" rel="noopener">Código no GitHub (pasta airmech3d/)</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
