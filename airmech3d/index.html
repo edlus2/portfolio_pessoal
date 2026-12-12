@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>AirMech 3D — RTS/Tower Offense 3D no Godot</title>
-    <meta name="description" content="AirMech 3D: RTS/Tower Offense 3D feito no Godot 4.6 por Edgar Peixoto. Pilote a nave, transforme em mech, capture as bases e destrua a base inimiga em 9 mapas, com Sobrevivência, Boss Rush de 7 chefes, Captura a Bandeira 1P/2P/versus, Defesa da Base 1P/2P, 10 capítulos de Missões da História, editor de mapa avançado, câmera cinematográfica, clima forte, vitrine 3D na loja e 2 jogadores." />
+    <meta name="description" content="AirMech 3D: RTS/Tower Offense 3D feito no Godot 4.6 por Edgar Peixoto. Pilote a nave, transforme em mech, capture as bases e destrua a base inimiga em 3 modos — Livre, Labirinto e Onda — em 9 mapas, com 13 naves, 19 tropas e 7 chefes." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -249,19 +249,19 @@
     <header class="hero" id="topo">
       <div class="wrap">
         <div>
-          <span class="tag">RTS / Tower Offense 3D · Godot 4.6 · V20</span>
+          <span class="tag">RTS / Tower Offense 3D · Godot 4.6 · V23</span>
           <h1>Voe. Pouse.<br /><span class="hl">Domine.</span></h1>
           <p>
             Um <strong>RTS/Tower Offense 3D</strong> no estilo AirMech: você pilota
             uma nave que vira mech, cruza o mapa voando, pousa para
             <strong>capturar as bases neutras</strong> e avança com suas tropas
             até destruir a <strong>base inimiga</strong> — antes que destruam a sua.
-            Campanha em 9 mapas até a Ilha Tropical, Sobrevivência com
-            7 chefes, Boss Rush, Captura a Bandeira 1P/2P/versus, Defesa
-            da Base 1P/2P, 10 capítulos de Missões da História, câmera
-            cinematográfica, clima forte e 2 jogadores no mesmo PC.
-            Na v18 ganhou interface profissional, na v19 equilíbrio e IA
-            mais inteligente e na v20 gráficos, sons e controles refinados.
+            São <strong>3 modos</strong>: <strong>Livre</strong>, batalha direta
+            em qualquer um dos 9 mapas; <strong>Labirinto</strong>, os 9 mapas
+            como fases em sequência — vença uma e libere a próxima; e
+            <strong>Onda</strong>, ondas cada vez mais fortes com chefe a cada
+            5 ondas. Interface profissional, equilíbrio e IA mais inteligente,
+            gráficos, sons e controles refinados.
           </p>
           <div class="cta-row">
             <a class="btn btn-solid" href="#modos">Ver os modos</a>
@@ -319,7 +319,7 @@
       <div class="wrap">
         <div class="stat"><b>13</b><span>naves jogáveis</span></div>
         <div class="stat"><b>19</b><span>tropas para invocar</span></div>
-        <div class="stat"><b>9</b><span>mapas de campanha</span></div>
+        <div class="stat"><b>9</b><span>mapas e fases</span></div>
         <div class="stat"><b>22</b><span>conquistas e troféus</span></div>
       </div>
     </div>
@@ -351,24 +351,13 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Modos de <span class="hl">jogo</span></h2>
-          <p>Dezessete jeitos de jogar — sozinho contra a IA, com um amigo no mesmo PC ou contra ele.</p>
+          <p>Três modos, grandes e claros: batalha livre, fases do Labirinto ou ondas sem fim.</p>
         </div>
         <div class="cards">
-          <div class="card featured"><span class="tag2">Campanha</span><h3>Campanha — 9 mapas</h3><p>Reconquiste as nove terras contra a General Vermelha: Planície, Deserto, Neve, Vulcão, Selva, Pântano, Estação Orbital, Cidade em Ruínas e a Ilha Tropical, com história antes de cada mapa e final ao vencer a Ilha.</p></div>
-          <div class="card"><span class="tag2">Rápido</span><h3>Batalha Rápida</h3><p>Uma batalha só, em qualquer mapa já desbloqueado, contra a IA na dificuldade que você escolher.</p></div>
-          <div class="card"><span class="tag2">Ondas</span><h3>Sobrevivência</h3><p>Defenda a sua base de 10 ondas de inimigos — com 7 chefes nas ondas 10 a 40 (Destruidor, Rainha da Colmeia, Titã de Aço, Leviatã do Pântano, Núcleo Ômega, Serpente de Lava e Rainha do Gelo). Depois, modo infinito.</p></div>
-          <div class="card"><span class="tag2">Chefes</span><h3>Boss Rush</h3><p>Só chefes, um atrás do outro: os 7 chefes em sequência. Cura parcial entre as lutas; vencer todos paga +1200 moedas no total e a conquista lendária.</p></div>
-          <div class="card"><span class="tag2">Liga</span><h3>Torneio</h3><p>Cinco batalhas em sequência contra a IA, com dificuldade crescente. Vencer as 5 paga +500 moedas e o título de Campeão do Torneio.</p></div>
-          <div class="card"><span class="tag2">2 jogadores</span><h3>Versus local</h3><p>P1 (base da esquerda) contra P2 (base da direita) no mesmo PC. Cada um com sua energia, suas tropas e sua nave.</p></div>
-          <div class="card"><span class="tag2">2 jogadores</span><h3>Cooperativo</h3><p>P1 e P2 defendem juntos a base da esquerda contra a IA, com energia compartilhada e a câmera abrindo para caber os dois.</p></div>
-          <div class="card"><span class="tag2">2 jogadores</span><h3>Sobrevivência 2P</h3><p>O Sobrevivência com 2 jogadores no mesmo PC: os dois defendem a base contra as ondas, e a tela de fim mostra quem deu mais dano.</p></div>
-          <div class="card"><span class="tag2">Disputa</span><h3>Rei da Colina</h3><p>Segure a base central fortificada por 60 s acumulados para vencer — vale sozinho contra a IA e no versus 2P.</p></div>
-          <div class="card"><span class="tag2">Livre</span><h3>Treino / Sandbox</h3><p>Mapa aberto sem inimigo e sem derrota: energia infinita, tropas de teste e poderes sem cooldown.</p></div>
-          <div class="card"><span class="tag2">Criação</span><h3>Editor de Mapa Avançado</h3><p>Monte o seu mapa: tema (incluindo a Ilha), bases neutras, dificuldade da IA, Rei da Colina e decorações clicáveis — árvore, pedra, prédio, lago e poste, até 80 — com apagar, limpar e 3 slots de save. Depois jogue nele contra a IA.</p></div>
-          <div class="card"><span class="novo">Novo na v15 · 2P</span><h3>Defesa da Base 1P/2P</h3><p>Defenda só a sua base contra ondas cada vez mais fortes, com chefe a cada 5 ondas. Cada onda paga +20 moedas. Na v15, P1 e P2 defendem juntos no mesmo PC, com energia compartilhada e recorde 2P separado.</p></div>
-          <div class="card"><span class="novo">Capítulos 6–10 na v15</span><h3>Missões da História</h3><p>10 capítulos jogáveis com objetivo próprio e diálogo. Os novos: “Maré Alta” (capture 3 bases na Selva), “Noite sem Fim” (sobreviva 4 min no Pântano), “Duelo Orbital” (destrua 25 tropas), “O Cerco” (derrote a Rainha na Cidade) e “A Última Batalha” (capture todas as neutras antes da base inimiga).</p></div>
-          <div class="card featured"><span class="novo">Novo na v17 · 1P/2P/versus</span><h3>Captura a Bandeira</h3><p>Cada base principal tem uma bandeira: só o mech pega a bandeira inimiga, pode voar com ela (30% mais lento carregando) e entrega na própria base — primeiro a 3 pontos vence. Contra a IA, em 2P cooperativo (P1+P2 juntos) ou no versus 2P (P1 × P2, cada um com sua bandeira).</p></div>
-          <div class="card"><span class="tag2">Progressão</span><h3>Loja, conquistas e patentes</h3><p>Moedas por vitória, missões diárias, desafios semanais, 22 conquistas, patentes de Recruta a Lenda, upgrades permanentes da nave e 17 skins — 3 delas só por conquista e 6 animadas (Neon, Camuflagem, Galáxia, Fogo, Gelo e Arco-Íris).</p></div>
+          <div class="card featured"><span class="novo">Modo 1</span><h3>Livre</h3><p>Batalha direta contra a IA em qualquer um dos 9 mapas — Planície, Deserto, Neve, Vulcão, Selva, Pântano, Estação Orbital, Cidade em Ruínas e Ilha Tropical — todos liberados, com escolha de dificuldade. Destrua a base inimiga para vencer.</p></div>
+          <div class="card featured"><span class="novo">Modo 2</span><h3>Labirinto</h3><p>Os 9 mapas viraram fases num caminho serpenteante: vença uma fase e libere a próxima, com cadeado nas trancadas, história antes de cada fase e botão de próxima fase ao vencer. Reconquiste as nove terras contra a General Vermelha.</p></div>
+          <div class="card featured"><span class="novo">Modo 3</span><h3>Onda</h3><p>Defenda a sua base de ondas cada vez mais fortes no mapa escolhido, com chefe a cada 5 ondas — os 7 chefes em ciclo. Cada onda paga +20 moedas, cada chefe +50, e o recorde fica salvo.</p></div>
+          <div class="card"><span class="tag2">Progressão</span><h3>Loja, conquistas e patentes</h3><p>Moedas por vitória, 22 conquistas, patentes de Recruta a Lenda, upgrades permanentes da nave e 17 skins — 3 delas só por conquista e 6 animadas (Neon, Camuflagem, Galáxia, Fogo, Gelo e Arco-Íris). Loja, hangar, progresso e opções continuam.</p></div>
         </div>
       </div>
     </section>
@@ -462,16 +451,16 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Os <span class="hl">chefes</span></h2>
-          <p>Sete chefes gigantes no Sobrevivência — e os sete em sequência no Boss Rush.</p>
+          <p>Sete chefes gigantes no modo Onda, um a cada 5 ondas, em ciclo.</p>
         </div>
         <div class="bosses">
-          <div class="boss"><h3>Destruidor</h3><p class="hp">HP 800 · onda 10</p><p>O primeiro chefe: lento, pesado e com escolta. Derrotá-lo libera a skin Caçador.</p></div>
-          <div class="boss"><h3>Rainha da Colmeia</h3><p class="hp">HP 700 · onda 15</p><p>Rápida e roxa: invoca 3 drones a cada 15 s.</p></div>
-          <div class="boss"><h3>Titã de Aço</h3><p class="hp">HP 1200 · onda 20</p><p>Enorme e lento, com dano 36 — e o míssil teleguiado dá só metade do dano nele.</p></div>
-          <div class="boss"><h3>Leviatã do Pântano</h3><p class="hp">HP 950 · onda 25</p><p>Verde e com tentáculos: solta uma nuvem de veneno que causa dano contínuo em quem estiver perto.</p></div>
-          <div class="boss"><h3>Núcleo Ômega</h3><p class="hp">HP 1500 · onda 30</p><p>Esfera de energia roxa com escudo que regenera — e invoca soldados sem parar.</p></div>
-          <div class="boss"><span class="novo">Novo na v16</span><h3>Serpente de Lava</h3><p class="hp">HP 1150 · onda 35</p><p>Serpente segmentada que ondula pelo mapa deixando um rastro de fogo que queima quem pisar.</p></div>
-          <div class="boss"><span class="novo">Novo na v16</span><h3>Rainha do Gelo</h3><p class="hp">HP 1300 · onda 40</p><p>Azul cristalina com coroa de gelo: a onda de gelo dela congela suas unidades por 2 s.</p></div>
+          <div class="boss"><h3>Destruidor</h3><p class="hp">HP 800 · onda 5</p><p>O primeiro chefe: lento, pesado e com escolta. Derrotá-lo libera a skin Caçador.</p></div>
+          <div class="boss"><h3>Rainha da Colmeia</h3><p class="hp">HP 700 · onda 10</p><p>Rápida e roxa: invoca 3 drones a cada 15 s.</p></div>
+          <div class="boss"><h3>Titã de Aço</h3><p class="hp">HP 1200 · onda 15</p><p>Enorme e lento, com dano 36 — e o míssil teleguiado dá só metade do dano nele.</p></div>
+          <div class="boss"><h3>Leviatã do Pântano</h3><p class="hp">HP 950 · onda 20</p><p>Verde e com tentáculos: solta uma nuvem de veneno que causa dano contínuo em quem estiver perto.</p></div>
+          <div class="boss"><h3>Núcleo Ômega</h3><p class="hp">HP 1500 · onda 25</p><p>Esfera de energia roxa com escudo que regenera — e invoca soldados sem parar.</p></div>
+          <div class="boss"><span class="novo">Novo na v16</span><h3>Serpente de Lava</h3><p class="hp">HP 1150 · onda 30</p><p>Serpente segmentada que ondula pelo mapa deixando um rastro de fogo que queima quem pisar.</p></div>
+          <div class="boss"><span class="novo">Novo na v16</span><h3>Rainha do Gelo</h3><p class="hp">HP 1300 · onda 35</p><p>Azul cristalina com coroa de gelo: a onda de gelo dela congela suas unidades por 2 s.</p></div>
         </div>
       </div>
     </section>
@@ -485,23 +474,20 @@
         </div>
         <div class="progress-cols">
           <div class="prog done">
-            <h3>Pronto (v1 – v20)</h3>
+            <h3>Pronto (v1 – v23)</h3>
             <ul>
               <li>Batalha de lado com transformação nave ↔ mech <small>ESPAÇO transforma; só o mech captura</small></li>
-              <li>Campanha em 9 mapas com história e final <small>do Mapa 1 - Planície ao Mapa 9 - Ilha Tropical</small></li>
-              <li>Sobrevivência com 10 ondas + infinito e 7 chefes</li>
-              <li>Boss Rush com 7 chefes (+1200 moedas), Torneio, Torneio Versus 2P e Rei da Colina</li>
-              <li>Captura a Bandeira 1P contra a IA, 2P cooperativo e versus 2P</li>
-              <li>Defesa da Base 1P/2P com recordes separados e Missões da História (10 capítulos)</li>
-              <li>Versus, cooperativo e Sobrevivência 2P no mesmo PC</li>
-              <li>Loja com 13 naves, 19 tropas, 17 skins (6 animadas), melhorias e vitrine 3D <small>moedas, missões diárias e desafios semanais</small></li>
-              <li>22 conquistas, patentes de Recruta a Lenda, estatísticas locais</li>
-              <li>Editor de mapa avançado (decorações clicáveis, 3 slots), modo treino, opções e mini-mapa clicável</li>
-              <li>Clima forte, música e ambiente próprios por mapa/modo, tudo sintetizado por código</li>
+              <li>Somente 3 modos (v23): Livre, Labirinto e Onda <small>os 9 mapas como fases no Labirinto, com história e cadeados</small></li>
+              <li>Modo Onda com chefe a cada 5 ondas e 7 chefes em ciclo <small>recorde salvo</small></li>
+              <li>Loja com 13 naves, 19 tropas, 17 skins (6 animadas), melhorias e vitrine 3D</li>
+              <li>22 conquistas, patentes de Recruta a Lenda, estatísticas e progresso</li>
+              <li>Clima forte, música e ambiente próprios por mapa, tudo sintetizado por código</li>
               <li>Câmera cinematográfica, sombras, animações e ciclo dia/noite</li>
               <li>Interface profissional (v18): botões, menu com perfil, HUD e transições</li>
               <li>Equilíbrio, IA mais inteligente e desempenho (v19) <small>preços, dano e recompensas revisados; batalha cheia ~2× mais leve</small></li>
               <li>Gráficos, sons, controles e tutorial refinados (v20) <small>e caça a bugs em tudo</small></li>
+              <li>Alertas de batalha, comparação na loja, acessibilidade e salvamento seguro (v21)</li>
+              <li>Sensação de impacto, história mais rica e renascimento com contagem de 5 segundos (v22)</li>
             </ul>
           </div>
           <div class="prog next">
