@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-12",
+    tag: "Unity · 12/12/2026",
+    titulo: "Orbit Dominion de volta no Unity, AirMech 3D só com 3 modos",
+    texto: "O AirMech 3D foi da v20 à v23 — gráficos, som, controles e acessibilidade melhores, nave de costas corrigida, renascimento em 5 segundos e só os modos Livre, Labirinto e Onda — e o Orbit Dominion voltou no Unity com menu completo, mapas 3D editáveis, lote visual e os 10 modelos de tropas revisados e subidos ao GitHub.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-11",
     tag: "Godot · 11/12/2026",
     titulo: "AirMech 3D: da v10 à v16 em um só dia",
