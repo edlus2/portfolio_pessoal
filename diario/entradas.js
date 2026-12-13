@@ -11,7 +11,7 @@ const ENTRADAS = [
     data: "2026-12-13",
     tag: "Unity · 13/12/2026",
     titulo: "Orbit Dominion: 23 modelos no jogo, naves próprias e Rover Blindado",
-    texto: "Dia inteiro de Orbit Dominion: os 23 modelos 3D entraram com textura e Edlu confirmou tudo funcionando; vieram mapas vivos por bioma, efeitos de batalha, botões, retratos e cards novos, bolsa e loja com modelo 3D girando e bases de frente uma para a outra. As naves próprias dos personagens foram revisadas (9 de 10 prontas, falta a 7), o carro virou a tropa nova Rover Blindado, a pasta Modelos3D foi organizada em Naves, Soldados, Bases e Decorações e o chão genérico dos 5 biomas foi aprovado para ficar até o fim do jogo.",
+    texto: "Dia inteiro de Orbit Dominion: os 23 modelos 3D entraram com textura e Edlu confirmou tudo funcionando; vieram mapas vivos por bioma, efeitos de batalha, retratos e cards novos, bolsa e loja com modelo 3D girando, bases de frente uma para a outra e um lobby novo com fundo de hangar claro e botões todos iguais, com borda só no mouse ou no foco. Das naves próprias, 8 já estão no jogo, a 3 está revisada para subir e falta gerar a 7; o carro virou a tropa nova Rover Blindado, a pasta Modelos3D foi organizada em Naves, Soldados, Bases e Decorações e o chão genérico dos 5 biomas foi aprovado para ficar até o fim do jogo.",
     link: "https://github.com/edlus2/Unity"
   },
   {
