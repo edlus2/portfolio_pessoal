@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-14",
+    tag: "Unity · 14/12/2026",
+    titulo: "Orbit Dominion: layout e sons novos, e o primeiro build no Xbox",
+    texto: "O layout da Bolsa, da Loja e das outras telas foi alinhado ao lobby novo — fundo claro do hangar, vidro claro e borda só no foco, sem o dourado permanente da Loja — e, depois de testar jogando, Edlu pediu e aprovou som de clique em todos os 24 botões e uma música de batalha própria, diferente da do menu; layout e sons foram enviados ao GitHub. À noite, ele preencheu o endereço e o acesso do Xbox no Unity e começou o Build And Run, com a primeira compilação em andamento.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-13",
     tag: "Unity · 13/12/2026",
     titulo: "Orbit Dominion: 23 modelos no jogo, naves próprias e Rover Blindado",
