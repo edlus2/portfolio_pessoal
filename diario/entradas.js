@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-15",
+    tag: "Unity · 15/12/2026",
+    titulo: "Orbit Dominion: lições do AirMech, HUD de batalha e obstáculos",
+    texto: "A pedido de Edlu, o AirMech foi estudado para melhorar o Orbit Dominion, que se inspira nele, e os 3 primeiros itens entraram no jogo com aprovação dele: repetir ou cancelar a construção no R3, cura da nave e das tropas nas casinhas dominadas e creeps automáticos saindo só da base central. No mesmo dia, o HUD de batalha foi reorganizado a partir de uma imagem de referência dele — barras das fortalezas no topo, fila de construção à esquerda, cards e poderes no rodapé e minimapa com o tempo da partida —, os modelos 3D viraram obstáculos de verdade, bloqueando tropas e a nave pousada em vez de serem atravessados, e um erro de compilação do Projetil.cs foi corrigido; testando à noite, ele elogiou a organização do HUD e pediu a fila de construção legível, com retrato cinza e contagem enquanto constrói e “PRONTA” quando termina. Tudo foi aprovado por ele e enviado ao GitHub, aguardando o teste jogando no Xbox.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-14",
     tag: "Unity · 14/12/2026",
     titulo: "Orbit Dominion: layout e sons novos, e o jogo rodando no Xbox",
