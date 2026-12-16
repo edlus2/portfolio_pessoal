@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-16",
+    tag: "Unity · 16/12/2026",
+    titulo: "Orbit Dominion: abas deslizantes, ícones no lugar e portfólio corrigido",
+    texto: "A conferência da manhã confirmou no GitHub o lobby novo, os nomes Livre, Campanha e Sobrevivência e as 25 patentes, e à noite os 12 ícones do kit também subiram certinhos — só o fundo escuro novo ainda não entrou, o lobby segue com o hangar claro. Testando o jogo, Edlu elogiou a parte de cima do lobby e pediu abas deslizantes: passar o mouse sobre a barra ou apertar RB/LB no controle arrasta a tela para a aba vizinha, sem apagar e aparecer outra; foi implementado, aprovado por ele e enviado ao GitHub, junto com a correção do erro da base nova que ele fotografou testando. No meio do dia, a atualização da entrada de ontem do Diário foi aprovada e entrou no ar, e a correção do portfólio alinhou a página inicial, o card e a página do Orbit Dominion aos nomes novos dos modos e às 11 tropas.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-15",
     tag: "Unity · 15/12/2026",
     titulo: "Orbit Dominion: patentes, tela de modos e lobby novo",
