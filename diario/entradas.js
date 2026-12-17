@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-17",
+    tag: "Unity · 17/12/2026",
+    titulo: "Orbit Dominion: padrão visual desenhado e página atualizada",
+    texto: "De manhã, a conferência confirmou no GitHub as 5 texturas pintadas do chão dos biomas já extraídas e subidas por Edlu, com as emendas casando sem corte visível, e à tarde a página do Orbit Dominion no portfólio foi atualizada e entrou no ar contando o jogo rodando no Xbox, as 25 patentes, o lobby escuro com abas deslizantes, os obstáculos e o chão novo. Edlu também decidiu comprar o Tripo até o fim do mês — até lá, modelo que faltar entra genérico e depois é trocado pelo profissional com o mesmo nome de arquivo, sem mexer no código — e definiu o padrão visual único do jogo: a foto de referência manda no layout, mas cor, botão e moldura seguem sempre o mesmo kit desenhado, com cada tela nascendo completa numa passada só; o kit de botões desenhados e a logo mais chamativa nasceram nesse padrão, e a Bolsa é a próxima tela a revisar quando ele mandar a foto do layout.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-16",
     tag: "Unity · 16/12/2026",
     titulo: "Orbit Dominion: abas deslizantes, ícones e texturas do chão",
