@@ -8,6 +8,20 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-19",
+    tag: "Unity · 19/12/2026",
+    titulo: "Orbit Dominion: Tripo assinado, mapas com relevo, soldado ET e robôs de chão",
+    texto: "Começando pelo que ficou depois das 22h de ontem, os textos do jogo perderam a sombra que borrava e duplicava no hover, a plaquinha da Bolsa virou só “EQUIPADO” e o X saiu das abas que já têm volta, ficando só nas telas de preparação dos modos. Hoje Edlu confirmou que os testes da noite anterior rodaram certinhos, assinou o Tripo Starter e a nova Nave_0_VanguardaEstelar entrou bem mais profissional que a genérica, com a vitrine sem girar 360°, maior, clara e flutuando; a Batedora ET virou disco alienígena. Os mapas ganharam relevo de verdade: Mapa 5 com cratera afundada e descida suave em rampa, Mapa 2 com cânion e ponte fechada dos lados, posto sobre plataforma no meio da ponte e tropas cruzando só por ela. O personagem ET, com rig e animações de parado, andar e atirar, não convenceu como forma pousada do líder e virou soldado comprável com arma na mão, junto com tudo grátis e desbloqueado para teste. Fechando o dia, a forma pousada virou robô de uma roda por personagem — sem rig, modelo inteiro e arma já para a frente, porque fatiar deformava —, o robô azul da Vanguarda teve o giro corrigido e o tiro de frente confirmado por ele, e a base por personagem saiu do papel com a Base_0_VanguardaEstelar. Os lotes foram aprovados e enviados ao GitHub, aguardando ele extrair os pacotes, dar Push e confirmar jogando.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
+    data: "2026-12-18",
+    tag: "Unity · 18/12/2026",
+    titulo: "Orbit Dominion: auditoria de layout testada e Modo Livre refeito",
+    texto: "De manhã, Edlu aprovou enviar a auditoria só de layout para testar tudo de uma vez à noite; testando, o Modo Livre ganhou o layout da referência dele, os 5 cenários dos biomas pintados, dificuldade e recompensa desenhadas e botão INICIAR novo, sem a opção de abrir a Bolsa, e a Sobrevivência e a Campanha foram igualadas ao mesmo padrão, com a tela de pausa refeita e a tela de fim de partida nova, com emblema de vitória/derrota, recompensa e estatísticas reais. Os lotes foram aprovados e enviados ao GitHub, aguardando ele baixar, extrair o kit desenhado mais recente e confirmar jogando.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-17",
     tag: "Unity · 17/12/2026",
     titulo: "Orbit Dominion: seis telas, 3 modos e telas limpas numa noite só",
