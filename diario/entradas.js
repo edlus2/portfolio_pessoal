@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-20",
+    tag: "Unity · 20/12/2026",
+    titulo: "Orbit Dominion: mapas realistas, 10 naves e bases, skins e telas novas",
+    texto: "Começando pelo que ficou depois das 22h de ontem, a organização das pastas avançou — naves na Loja, texturas por tipo e artes do lobby no lugar, com o código procurando cada arquivo no caminho novo —, entrou um mapa novo a partir das referências de Edlu, com estrada curva entre os postos, plataforma sob as bases, penhasco na borda e vegetação em cachos, e o Posto Avançado neutro passou a pegar a cor de quem dominou, azul do jogador ou vermelho do inimigo. Durante o dia, o chão e as estradas dos 5 biomas ficaram realistas, com a estrada de terra marrom corrigida para nunca sair branca, e Edlu gerou no Tripo as 10 decorações, as naves 2–9 e as bases 0–9, todas revisadas e empacotadas, além dos retratos das 10 naves e das artes dos 3 modos, conferidos no GitHub nos tamanhos exatos. Nos ajustes aprovados e enviados, as bases foram normalizadas para o mesmo tamanho, a vitrine passou a ampliar a nave pequena até ocupar o quadro, a fila de construção clareia aos poucos conforme o tempo, a plataforma cinza sob as bases saiu e o mato primitivo sem modelo não nasce mais. Também entraram as skins próprias por nave — umas 3 para cada uma, funcionando só naquela nave e lembradas no save — com as setas de trocar personagem e skin corrigidas. À tarde, a tela de carregamento ganhou 10 fundos, um por nave, com placa, barra segmentada e dica, e a tela antes da inicial nasceu nova, com 5 naves de cada lado se atacando, o ícone no centro, o nome do jogo e o botão INICIAR, ganhando vida por código com halo pulsante, faíscas e estrelas cadentes. Falta o veredito dele jogando nos lotes do dia; ele ainda quer a fase mais realista e vai mudar a base neutra e criar uns 5 inimigos um pouco para frente.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-19",
     tag: "Unity · 19/12/2026",
     titulo: "Orbit Dominion: Tripo assinado, mapas com relevo, soldado ET e robôs de chão",
