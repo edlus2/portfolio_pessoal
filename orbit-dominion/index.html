@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Orbit Dominion: jogo de ação e estratégia em tempo real no Unity, com 10 naves próprias, 11 tropas em 3D, 25 patentes e lobby com vitrine girando, já rodando no Xbox — voe pelo mapa, domine os Postos Avançados e derrube a base inimiga nos modos Livre, Campanha e Sobrevivência." />
+    <meta name="description" content="Orbit Dominion: jogo de ação e estratégia em tempo real no Unity, com 10 naves próprias, 13 tropas em 3D, 25 patentes e lobby com vitrine 3D, já rodando no Xbox — voe pelo mapa, domine os Postos Avançados e derrube a base inimiga nos modos Livre, Campanha e Sobrevivência." />
     <title>Orbit Dominion — Edgar Peixoto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -115,7 +115,7 @@
           <span class="tag">Unity · C# · Jogo 3D em desenvolvimento</span>
           <h1>Orbit Dominion</h1>
           <p class="lema">Voe pelo mapa. Domine cada Posto Avançado. Derrube a base inimiga.</p>
-          <p class="lead">Jogo de ação e estratégia em tempo real feito no Unity: você pilota a nave líder com movimento livre pelo mapa inteiro, comanda suas tropas, domina os Postos Avançados destruindo a defesa delas até zerar e avança até derrubar a base central do outro lado — antes que derrubem a sua. Cada um dos 10 personagens tem a sua própria nave em 3D, revisada e já no jogo — pousado, é a mesma nave um pouco menor, como quem desceu ao chão. São 11 tropas com modelo e textura, além das bases e das decorações por bioma. O jogo já roda na TV do Xbox, com controle completo no gamepad, e também no computador, com os prompts trocando conforme o dispositivo usado.</p>
+          <p class="lead">Jogo de ação e estratégia em tempo real feito no Unity: você pilota a nave líder com movimento livre pelo mapa inteiro, comanda suas tropas, domina os Postos Avançados destruindo a defesa delas até zerar e avança até derrubar a base central do outro lado — antes que derrubem a sua. Cada um dos 10 personagens tem a sua própria nave em 3D, revisada e já no jogo — pousado, vira um robô de chão que anda e atira pelo mapa. São 13 tropas — incluindo o soldado ET animado e o Caminhão Médico, que não atira e cura os aliados ao redor — além das bases próprias de cada personagem e das decorações por bioma. O jogo já roda na TV do Xbox, com controle completo no gamepad, e também no computador, com os prompts trocando conforme o dispositivo usado.</p>
           <div class="hero-ctas">
             <a class="btn btn-accent" href="https://github.com/edlus2/Unity" target="_blank" rel="noopener">Ver o código no GitHub</a>
             <a class="btn btn-ghost" href="#modos">Conhecer os modos</a>
@@ -136,7 +136,7 @@
       <section id="naves">
         <div class="wrap">
           <div class="sec-head"><div class="rule"></div><h2>10 personagens, 10 naves próprias</h2>
-          <p>Cada personagem voa com a sua nave: disco do Comandante Grey, asas de morcego do Mutante Alado, coroa dourada do Imperador Galáctico e mais. Todas foram revisadas uma a uma — frente alinhada, textura embutida e tamanho igual voando. Ao pousar, continua a mesma nave, só um pouco menor.</p></div>
+          <p>Cada personagem voa com a sua nave: disco do Comandante Grey, asas de morcego do Mutante Alado, coroa dourada do Imperador Galáctico e mais. Todas foram revisadas uma a uma — frente alinhada, textura embutida e tamanho igual voando. Ao pousar, o líder vira um robô de chão com arma para a frente; ao decolar, volta a ser a nave.</p></div>
           <div class="sheet-wrap"><table class="sheet">
             <caption>As naves do Orbit Dominion</caption>
             <tr><th>Personagem</th><th>Nave</th></tr>
@@ -151,13 +151,13 @@
             <tr><td>Titã Mecânico X-9</td><td>Blindado com rotores e canhão frontal</td></tr>
             <tr><td>Imperador Galáctico</td><td>Preto e dourado com torre-coroa</td></tr>
           </table></div>
-          <p class="sheet-note">No lobby, de fundo escuro e barra superior de navegação, a nave equipada gira bem grande sobre a plataforma; as abas deslizam para o lado com o mouse ou com RB/LB no controle, e na loja o modelo do item selecionado também gira para ver antes de comprar.</p>
+          <p class="sheet-note">No lobby, de fundo escuro e barra superior de navegação, a nave equipada aparece bem grande, inclinada de frente e flutuando devagar; as abas deslizam para o lado com o mouse ou com RB/LB no controle.</p>
         </div>
       </section>
       <section id="tropas">
         <div class="wrap">
-          <div class="sec-head"><div class="rule"></div><h2>11 tropas, cada uma com seu modelo 3D</h2>
-          <p>Do soldado recruta ao Titã destruidor: cada tropa tem modelo 3D próprio, com textura, revisado e alinhado para entrar em campo olhando para o alvo. O movimento é feito por código: marcha ao andar, recuo ao atirar, giro suave em direção ao alvo e sombra de contato no chão.</p></div>
+          <div class="sec-head"><div class="rule"></div><h2>13 tropas, cada uma com seu papel em campo</h2>
+          <p>Do soldado recruta ao Titã destruidor: cada tropa tem modelo 3D próprio, com textura, revisado e alinhado para entrar em campo olhando para o alvo. Soldado Recruta e ET têm animação própria de andar e atirar; nas demais, o movimento é feito por código, com giro suave em direção ao alvo e sombra de contato no chão.</p></div>
           <div class="sheet-wrap"><table class="sheet">
             <caption>As tropas do Orbit Dominion</caption>
             <tr><th>Tropa</th><th>Papel em campo</th></tr>
@@ -172,21 +172,23 @@
             <tr><td>Canhão Orbital</td><td>Plataforma de energia pesada</td></tr>
             <tr><td>Titã Destruidor</td><td>A maior unidade do jogo</td></tr>
             <tr><td>Rover Blindado</td><td>Veículo de rodas comprável na loja, o primeiro das máquinas</td></tr>
+            <tr><td>ET</td><td>Soldado alienígena animado, anda e atira com a própria arma</td></tr>
+            <tr><td>Médico</td><td>Caminhão de suporte que não atira: procura o aliado ferido e cura todos ao redor</td></tr>
           </table></div>
-          <p class="sheet-note">Além das tropas: 10 personagens jogáveis, cada um com sua nave, e 6 skins — com loja, mochila e vitrine 3D girando do item selecionado.</p>
+          <p class="sheet-note">Além das tropas: 10 personagens jogáveis, cada um com sua nave e sua base, e o sistema de 3 skins próprias para cada nave, que só funcionam nela — com loja, bolsa e vitrine 3D do item selecionado. Por enquanto, tudo está grátis e desbloqueado para teste; preços e desbloqueios definitivos vêm depois.</p>
         </div>
       </section>
       <section>
         <div class="wrap">
-          <div class="sec-head"><div class="rule"></div><h2>Mapas vivos, feitos para editar</h2>
-          <p>Mapas 3D com terreno, morros esculpidos e estradas editáveis direto no Unity. Cada bioma tem céu e sol próprios, nuvens, lagoas e clima próprio, além das suas decorações em 3D — são 10 no total: árvore e pinheiro na Planície, cacto e osso no Deserto, cogumelo no Pântano, cristal e ruína na Lua e na Cratera. O chão de cada bioma tem textura pintada própria, repetida pelo terreno: grama e terra na Planície, areia no Deserto, solo lunar na Lua, lama no Pântano e rocha com lava na Cratera. As decorações são obstáculos de verdade — árvore, pedra, cacto e ruína bloqueiam tropas e a nave pousada, que contornam deslizando; voando, passa por cima. A base central e o Posto Avançado também são modelos 3D com textura, com bandeira na cor do dono e luzes.</p></div>
+          <div class="sec-head"><div class="rule"></div><h2>Mapas vivos, gerados por código</h2>
+          <p>Mapas 3D gerados por código, com terreno, morros e estradas de terra batida com sulcos de pneu, em curvas leves em S saindo e chegando pela frente das bases; em mapas especiais, cratera com rampa e cânion atravessado só por uma ponte, com o caminho reto sobre ela. Cada bioma tem céu e sol próprios, nuvens, lagoas e clima próprio, além das suas decorações em 3D — são 10 no total: árvore e pinheiro na Planície, cacto e osso no Deserto, cogumelo no Pântano, cristal e ruína na Lua e na Cratera. Os 5 biomas — Planície, Deserto, Lua, Pântano e Cratera — têm chão e estrada com texturas fotográficas próprias, repetidas pelo terreno e dissolvendo uma na outra nas bordas. As decorações são obstáculos de verdade — árvore, pedra, cacto e ruína bloqueiam tropas e a nave pousada, que contornam deslizando; voando, passa por cima. Cada personagem tem a sua base própria, e a base central e o Posto Avançado são modelos 3D com textura sobre uma fundação octogonal gerada por código, na cor de quem domina: azul do jogador, vermelho do inimigo e âmbar do neutro.</p></div>
           <div class="cards">
             <div class="card"><div class="ic">✦</div><h3>Efeitos em batalha</h3><p>Explosão com onda de choque e destroços, rastro do motor, anel de captura, feixe de luz ao embarcar tropas, fumaça com vida baixa e pós-processamento com bloom leve nas qualidades Média e Alta.</p></div>
             <div class="card"><div class="ic">♪</div><h3>Som sintetizado</h3><p>Efeitos gerados por código, sem arquivos de áudio pesados: som de clique em todos os botões, música do menu e tema próprio de batalha.</p></div>
             <div class="card"><div class="ic">★</div><h3>25 patentes</h3><p>De Recruta a General, níveis 1 a 5, subindo pelo XP das partidas, com ícone próprio no lobby, na batalha e grade completa no Progresso — além de conquistas, recordes por modo e alerta de base sob ataque.</p></div>
           </div>
           <div class="note"><h3>Em desenvolvimento ativo</h3>
-          <p>O Orbit Dominion está em desenvolvimento ativo e já roda no Xbox e no computador: lobby escuro com abas deslizantes e nave equipada em vitrine 3D, tela de modos em cards, HUD de batalha com fila de construção legível, tela de carregamento com progresso real e os três modos no jogo. As 10 naves e as 11 tropas têm modelo e textura, os 5 biomas ganharam chão pintado e decorações que bloqueiam a passagem, e o sistema de 25 patentes acompanha o progresso. Esta página acompanha o avanço.</p></div>
+          <p>O Orbit Dominion está em desenvolvimento ativo e já roda no Xbox e no computador: lobby escuro com abas deslizantes e nave equipada em vitrine 3D, tela de modos em cards, HUD de batalha com fila de construção legível, tela de carregamento nova — placa desenhada no topo e, embaixo, só a barra e uma dica, sem pontinhos nem porcentagem — e os três modos no jogo. As 10 naves e as 13 tropas já estão no jogo, os 5 biomas ganharam chão e estrada fotográficos e decorações que bloqueiam a passagem, cada personagem tem a sua base, o sistema de skins é próprio de cada nave, e o sistema de 25 patentes acompanha o progresso. Esta página acompanha o avanço.</p></div>
         </div>
       </section>
       <section class="cta-final">
