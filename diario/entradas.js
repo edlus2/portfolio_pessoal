@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-22",
+    tag: "Unity · 22/12/2026",
+    titulo: "Orbit Dominion: estrada sem faixas laterais, curvas, biomas fotográficos e carregamento novo",
+    texto: "Começando pelo que ficou depois das 22h de ontem, a estrada v10 finalmente apareceu de verdade — a causa era geométrica: a fita nascia de costas e era descartada no culling, então só se via a pintura assada no chão — e de manhã Edlu aprovou o meio dela, mas as faixas laterais ainda estavam ruins. A v11 tentou dissolver o acostamento na grama com material transparente e ele jogou e disse “ainda estar”; a v12 removeu o acostamento geométrico de vez, deixando a borda da foto da estrada encontrar a grama direto, e jogando ele achou que ficou bom, só com um trecho mais escuro que o outro e as estradas retas demais. À noite, a v13 trouxe curvas leves em S saindo e chegando pela frente das bases, pedra na dobra de trecho longo e brilho igual nos trechos — o Mapa 2 continua reto pela ponte — e a v14 levou o padrão fotográfico da Planície aos outros 4 biomas, com texturas de chão e estrada de Deserto, Lua, Pântano e Cratera, sem placas na Lua e na Cratera; os dois lotes foram aprovados e enviados, sem ele ter visto a v13 jogando ainda, faltando extrair o zip das texturas v14 dentro da pasta Orbit dominion, dar Push e o veredito nos Mapas 1 a 5. Também à noite, a tela de carregamento foi redesenhada a pedido dele: sem os três pontinhos, placa desenhada no topo — “CARREGANDO A PARTIDA” ou “VOLTANDO AO LOBBY” — e embaixo só a barra mais bonita, com halo ciano e ponta brilhando, e a dica, sem quadro, porcentagem ou etapa; aprovado e enviado, faltando ele extrair o zip das placas, dar Push e confirmar jogando. Ele deixou claro que o chão e a estrada melhoraram bastante, mas ainda não são a versão final — seguir sem ficar agarrado num ponto só e melhorar depois do jogo completo — e que personagem de chão e naves ficam para o mês que vem, quando o limite do Tripo liberar.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-21",
     tag: "Unity · 21/12/2026",
     titulo: "Orbit Dominion: chão v2, fundação das bases, Caminhão Médico e grama fotográfica",
