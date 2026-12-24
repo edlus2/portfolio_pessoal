@@ -81,7 +81,7 @@ if (typeof document !== "undefined") {
     lista.innerHTML = resultado.itens
       .map(function (e) {
         return (
-          '<article class="post-card">' +
+          '<article class="post-card" id="entrada-' + escaparHtml(e.data) + '">' +
           '<span class="post-tag">' + escaparHtml(e.tag) + "</span>" +
           "<h4>" + escaparHtml(e.titulo) + "</h4>" +
           "<p>" + escaparHtml(e.texto) + "</p>" +
@@ -132,6 +132,16 @@ if (typeof document !== "undefined") {
       renderizar();
     });
     renderizar();
+    // "Leia mais" da home chega com #entrada-AAAA-MM-DD: rola até a entrada e destaca.
+    if (window.location.hash) {
+      var alvo = document.getElementById(window.location.hash.slice(1));
+      if (alvo) {
+        alvo.scrollIntoView({ block: "start" });
+        alvo.style.outline = "2px solid var(--accent)";
+        alvo.style.outlineOffset = "4px";
+        setTimeout(function () { alvo.style.outline = ""; alvo.style.outlineOffset = ""; }, 3000);
+      }
+    }
   });
 }
 
