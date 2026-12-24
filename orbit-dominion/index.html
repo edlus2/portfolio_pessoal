@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Orbit Dominion: jogo de ação e estratégia em tempo real no Unity, com 10 naves próprias, tiros e poderes por personagem, 13 tropas em 3D, 25 patentes, conquistas em 20 famílias com níveis 1 a 5 e 3 idiomas, já rodando no Xbox — voe pelo mapa, domine os Postos Avançados e derrube a base inimiga nos modos Livre, Campanha e Sobrevivência." />
+    <meta name="description" content="Orbit Dominion: jogo de ação e estratégia em tempo real no Unity, com 10 naves próprias, tiros e poderes por personagem, 13 tropas em 3D, Torre Fixa e Gerador compráveis, captura por infantaria, 25 patentes, conquistas em 20 famílias com níveis 1 a 5, desafios diários e 3 idiomas, já rodando no Xbox — voe pelo mapa, domine os Postos Avançados e derrube a base inimiga nos modos Livre, Campanha e Sobrevivência." />
     <title>Orbit Dominion — Edgar Peixoto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -116,7 +116,7 @@
           <span class="tag">Unity · C# · Jogo 3D em desenvolvimento</span>
           <h1>Orbit Dominion</h1>
           <p class="lema">Voe pelo mapa. Domine cada Posto Avançado. Derrube a base inimiga.</p>
-          <p class="lead">Jogo de ação e estratégia em tempo real feito no Unity: você pilota a nave líder com movimento livre pelo mapa inteiro, comanda suas tropas, domina os Postos Avançados destruindo a defesa delas até zerar e avança até derrubar a base central do outro lado — antes que derrubem a sua. Cada um dos 10 personagens tem a sua própria nave em 3D, revisada e já no jogo — pousado, vira um robô de chão que anda e atira pelo mapa. São 13 tropas — incluindo o soldado ET animado e o Caminhão Médico — modelo ainda provisório —, que não atira e cura os aliados ao redor — além das bases próprias de cada personagem e das decorações por bioma. O jogo já roda na TV do Xbox, com controle completo no gamepad, e também no computador, com os prompts trocando conforme o dispositivo usado. Cada personagem tem tiro, Poder 1 e Poder 2 próprios, o progresso traz conquistas em 20 famílias com níveis de 1 a 5, e as Opções já trazem Português (Brasil), English e Español.</p>
+          <p class="lead">Jogo de ação e estratégia em tempo real feito no Unity: você pilota a nave líder com movimento livre pelo mapa inteiro, comanda suas tropas, domina os Postos Avançados — neutralizando a defesa e mantendo 2 ou mais infantaria no anel por 4 segundos — e avança até derrubar a base central do outro lado — antes que derrubem a sua. Cada um dos 10 personagens tem a sua própria nave em 3D, revisada e já no jogo — pousado, vira um robô de chão que anda e atira pelo mapa. São 13 tropas — incluindo o soldado ET animado e o Caminhão Médico — modelo ainda provisório —, que não atira e cura os aliados ao redor — além das bases próprias de cada personagem e das decorações por bioma. O jogo já roda na TV do Xbox, com controle completo no gamepad, e também no computador, com os prompts trocando conforme o dispositivo usado. Cada personagem tem tiro, Poder 1 e Poder 2 próprios; dá para construir a Torre Fixa e o Gerador de Energia, embarcar e soltar as estruturas onde quiser; o progresso traz conquistas em 20 famílias com níveis de 1 a 5 e 3 desafios diários; e as Opções já trazem Português (Brasil), English e Español.</p>
           <div class="hero-ctas">
             <a class="btn btn-accent" href="https://github.com/edlus2/Unity" target="_blank" rel="noopener">Ver o código no GitHub</a>
             <a class="btn btn-ghost" href="#modos">Conhecer os modos</a>
@@ -126,7 +126,7 @@
       <section id="modos">
         <div class="wrap">
           <div class="sec-head"><div class="rule"></div><h2>Três modos, um objetivo</h2>
-          <p>Dominar tudo até a base do outro cair. Se você cair no caminho, renasce na sua base após uma contagem de 5 segundos.</p></div>
+          <p>Dominar tudo até a base do outro cair. Se você cair no caminho, renasce na sua base após uma contagem de 5 segundos — esperar é grátis, e quem quiser voltar já pode acelerar pagando energia da partida (20 por segundo que falta).</p></div>
           <div class="cards">
             <div class="card"><div class="ic">1</div><h3>Livre</h3><p>Partida aberta nos mapas do jogo, com dificuldade à escolha. O modo para testar tropas, rotas e estratégias sem pressão de fase.</p></div>
             <div class="card"><div class="ic">2</div><h3>Campanha</h3><p>Os mapas viram fases em caminho: vencer uma libera a próxima, com cadeados nas que ainda estão fechadas e história ligando o avanço.</p></div>
@@ -175,8 +175,10 @@
             <tr><td>Rover Blindado</td><td>Veículo de rodas comprável na loja, o primeiro das máquinas</td></tr>
             <tr><td>ET</td><td>Soldado alienígena animado, anda e atira com a própria arma</td></tr>
             <tr><td>Médico</td><td>Caminhão de suporte que não atira: procura o aliado ferido e cura todos ao redor</td></tr>
+            <tr><td>Torre Fixa (estrutura)</td><td>Constrói na base, embarca e solta fixa onde quiser: atira sozinha defendendo o ponto. Modelo 3D definitivo ainda a gerar; visual provisório por código</td></tr>
+            <tr><td>Gerador de Energia (estrutura)</td><td>Constrói, embarca e solta fixo: rende +3 de energia por segundo e aumenta o limite de tropas. Modelo 3D definitivo ainda a gerar; visual provisório por código</td></tr>
           </table></div>
-          <p class="sheet-note">Além das tropas: 10 personagens jogáveis, cada um com sua nave e sua base, e o sistema de 3 skins próprias para cada nave, que só funcionam nela — com loja, bolsa e vitrine 3D do item selecionado. Loja e Bolsa mostram os selos EQUIPADO, NA COLEÇÃO e LIBERADO (TESTE), e dá para trocar a posição das tropas do esquadrão na Bolsa. Por enquanto, tudo está grátis e desbloqueado para teste; preços e desbloqueios definitivos vêm depois.</p>
+          <p class="sheet-note">Além das 13 tropas e das 2 estruturas: 10 personagens jogáveis, cada um com sua nave e sua base, e o sistema de 3 skins próprias para cada nave, que só funcionam nela — com loja, bolsa e vitrine 3D do item selecionado. Loja e Bolsa mostram os selos EQUIPADO, NA COLEÇÃO e LIBERADO (TESTE), e dá para trocar a posição das tropas do esquadrão na Bolsa. Por enquanto, tudo está grátis e desbloqueado para teste; preços e desbloqueios definitivos vêm depois.</p>
         </div>
       </section>
       <section>
@@ -189,7 +191,18 @@
             <div class="card"><div class="ic">★</div><h3>25 patentes</h3><p>De Recruta a General, níveis 1 a 5, subindo pelo XP das partidas, com ícone próprio no lobby, na batalha e grade completa no Progresso — além de recordes por modo, alerta de base sob ataque e retrato do ET e do comandante inimigo no HUD.</p></div>
           </div>
           <div class="note"><h3>Em desenvolvimento ativo</h3>
-          <p>O Orbit Dominion está em desenvolvimento ativo e já roda no Xbox e no computador: lobby escuro com abas deslizantes e nave equipada em vitrine 3D, tela de modos em cards, HUD de batalha com fila de construção legível, tela de carregamento nova — placa desenhada no topo e, embaixo, só a barra e uma dica, sem pontinhos nem porcentagem — e os três modos no jogo. As 10 naves e as 13 tropas já estão no jogo, os 5 biomas ganharam chão e estrada fotográficos e decorações que bloqueiam a passagem, cada personagem tem a sua base, o sistema de skins é próprio de cada nave, o sistema de 25 patentes acompanha o progresso, as conquistas viraram 20 famílias com níveis de 1 a 5 e emblemas próprios, cada personagem ganhou tiro e poderes próprios, a Sobrevivência mostra o progresso da onda com a horda marchando dos portais, Loja e Bolsa ganharam selos claros e as Opções trazem Português (Brasil), English e Español, com texto maior em todas as telas. Esta página acompanha o avanço.</p></div>
+          <p>O Orbit Dominion está em desenvolvimento ativo e já roda no Xbox e no computador: lobby escuro com abas deslizantes e nave equipada em vitrine 3D, tela de modos em cards, HUD de batalha com fila de construção legível, tela de carregamento nova — placa desenhada no topo e, embaixo, só a barra e uma dica, sem pontinhos nem porcentagem — e os três modos no jogo. As 10 naves e as 13 tropas já estão no jogo, os 5 biomas ganharam chão e estrada fotográficos e decorações que bloqueiam a passagem, cada personagem tem a sua base, o sistema de skins é próprio de cada nave, o sistema de 25 patentes acompanha o progresso, as conquistas viraram 20 famílias com níveis de 1 a 5 e emblemas próprios, com 3 desafios diários na aba Conquistas, entraram a Torre Fixa e o Gerador compráveis (modelo 3D definitivo ainda a gerar; visual provisório por código), o limite de manutenção, a captura por infantaria, o bônus de dominância e o renascimento pago opcional, cada personagem ganhou tiro e poderes próprios, a Sobrevivência mostra o progresso da onda com a horda marchando dos portais, Loja e Bolsa ganharam selos claros e as Opções trazem Português (Brasil), English e Español, com texto maior em todas as telas. Esta página acompanha o avanço.</p></div>
+        </div>
+      </section>
+      <section id="estrategia">
+        <div class="wrap">
+          <div class="sec-head"><div class="rule"></div><h2>Estratégia: postos, limite e energia</h2>
+          <p>Dominar posto não é só atirar: é ocupar, sustentar o exército e transformar vantagem em energia.</p></div>
+          <div class="cards">
+            <div class="card"><div class="ic">⚑</div><h3>Captura por infantaria</h3><p>Destrua o Posto Avançado até neutralizar e mantenha 2 ou mais infantaria dentro do anel por 4 segundos para dominar. Quem tem mais postos ganha bônus de dominância: +2 de energia por segundo por posto a mais que o adversário, até +4 por segundo.</p></div>
+            <div class="card"><div class="ic">▦</div><h3>Limite de manutenção</h3><p>Você sustenta 12 unidades móveis, +4 por Posto Avançado dominado e +4 por Gerador solto em campo. Torre, Gerador e soldadinhos automáticos não contam no limite — expandir o mapa é o que libera exército maior.</p></div>
+            <div class="card"><div class="ic">↻</div><h3>Ordens e reciclagem</h3><p>Avançar, Seguir, Defender e Patrulhar; fila de construção automática para não parar de produzir; e reciclar unidade para devolver parte da energia quando a composição precisa mudar.</p></div>
+          </div>
         </div>
       </section>
       <section id="progresso">
@@ -197,7 +210,7 @@
           <div class="sec-head"><div class="rule"></div><h2>Conquistas, loja e idiomas</h2>
           <p>O progresso acompanha o jogador fora da partida — e a interface ficou mais fácil de ler e de entender, no Xbox e no computador.</p></div>
           <div class="cards">
-            <div class="card"><div class="ic">◆</div><h3>Conquistas por nível</h3><p>20 famílias de conquistas, cada uma com níveis de 1 a 5. O card mostra o nível, o atual/meta e a porcentagem, com emblemas próprios e recompensa de XP e moedas maior nos níveis mais difíceis.</p></div>
+            <div class="card"><div class="ic">◆</div><h3>Conquistas e desafios diários</h3><p>20 famílias de conquistas, cada uma com níveis de 1 a 5 — o card mostra o nível, o atual/meta e a porcentagem, com emblemas próprios e recompensa maior nos níveis mais difíceis. Na mesma aba, 3 desafios diários novos por dia, com recompensa de XP e moedas.</p></div>
             <div class="card"><div class="ic">▣</div><h3>Loja e Bolsa claras</h3><p>Selos EQUIPADO, NA COLEÇÃO e LIBERADO (TESTE) dizem na hora o que já é seu e o que está equipado, com skins só da nave equipada e troca de posição das tropas do esquadrão. Tudo continua grátis para teste.</p></div>
             <div class="card"><div class="ic">A</div><h3>3 idiomas e texto maior</h3><p>Português (Brasil), English e Español nas Opções, incluindo a arte da tela inicial e do carregamento nos 3 idiomas — e texto maior em todas as telas, para ler bem de longe na TV.</p></div>
           </div>
