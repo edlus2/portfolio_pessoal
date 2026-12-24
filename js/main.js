@@ -110,7 +110,7 @@ window.addEventListener('load', () => {
             const mensagem = formContato.mensagem ? formContato.mensagem.value.trim() : '';
             const assunto = encodeURIComponent('Contato pelo portfólio — ' + nome);
             const corpo = encodeURIComponent('Nome: ' + nome + '\nE-mail: ' + email + '\n\n' + mensagem);
-            window.location.href = 'mailto:edgar.peixoto@gmail.com?subject=' + assunto + '&body=' + corpo;
+            window.location.href = 'mailto:edgar.ludis2@gmail.com?subject=' + assunto + '&body=' + corpo;
             if (formStatus) {
                 formStatus.textContent = 'Abrindo seu aplicativo de e-mail com a mensagem pronta. Obrigado, ' + (nome || 'visitante') + '!';
             }

@@ -48,7 +48,7 @@ Pode visualizar o portfólio online aqui: https://edlus2.github.io/portfolio_pes
 
 LinkedIn: linkedin.com/in/edgarpeixoto
 
-E-mail: edgar.peixoto@gmail.com
+E-mail: edgar.ludis2@gmail.com
 
 GitHub: @edlus2
 
