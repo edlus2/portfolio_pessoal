@@ -164,15 +164,50 @@ function initBichinho() {
     barriga.scale.set(0.9, 1, 0.5);
     barriga.position.set(0, -0.12, 0.32);
     bicho.add(barriga);
-    // Olhos grandes
+    // Olhos grandes e vivos: íris, pupila que olha para o mouse e brilho
+    const irisMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.25 });
+    const pupilas = [];
     [-0.2, 0.2].forEach((x) => {
-        const olho = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), brancoMat);
-        olho.position.set(x, 0.18, 0.42);
+        const olho = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), brancoMat);
+        olho.position.set(x, 0.2, 0.42);
         bicho.add(olho);
-        const pupila = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), pretoMat);
-        pupila.position.set(x, 0.18, 0.55);
-        bicho.add(pupila);
+        const grupoPupila = new THREE.Group();
+        grupoPupila.position.set(x, 0.2, 0.56);
+        const iris = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 12), irisMat);
+        iris.scale.z = 0.45;
+        grupoPupila.add(iris);
+        const pupila = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 10), pretoMat);
+        pupila.position.z = 0.035;
+        pupila.scale.z = 0.5;
+        grupoPupila.add(pupila);
+        const brilho = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), brancoMat);
+        brilho.position.set(0.035, 0.04, 0.07);
+        grupoPupila.add(brilho);
+        bicho.add(grupoPupila);
+        pupilas.push({ grupo: grupoPupila, x: x });
     });
+    // Headset de TI: arco, fones e microfone
+    const headsetMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 });
+    const arco = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.045, 10, 32, Math.PI), headsetMat);
+    arco.position.set(0, 0.22, 0.08);
+    bicho.add(arco);
+    [-0.56, 0.56].forEach((x) => {
+        const fone = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.1, 20), headsetMat);
+        fone.rotation.z = Math.PI / 2;
+        fone.position.set(x, 0.2, 0.08);
+        bicho.add(fone);
+        const detalhe = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.11, 20), cianoMat);
+        detalhe.rotation.z = Math.PI / 2;
+        detalhe.position.set(x, 0.2, 0.08);
+        bicho.add(detalhe);
+    });
+    const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.42, 8), headsetMat);
+    mic.position.set(0.48, -0.02, 0.32);
+    mic.rotation.z = 1.15;
+    bicho.add(mic);
+    const pontaMic = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), cianoMat);
+    pontaMic.position.set(0.3, -0.12, 0.38);
+    bicho.add(pontaMic);
     // Antena com bolinha brilhante
     const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), verde);
     haste.position.set(0, 0.72, 0);
@@ -259,8 +294,10 @@ function initBichinho() {
             const balanco = Math.sin(tempoCorrida);
             bracoEsq.rotation.z = balanco * 0.9 + 0.4;
             bracoDir.rotation.z = -balanco * 0.9 - 0.4;
-            peEsq.rotation.x = balanco * 0.9;
-            peDir.rotation.x = -balanco * 0.9;
+            peEsq.rotation.z = balanco * 0.55;
+            peDir.rotation.z = -balanco * 0.55;
+            peEsq.position.y = -0.45 + Math.max(0, balanco) * 0.09;
+            peDir.position.y = -0.45 + Math.max(0, -balanco) * 0.09;
             // Pula enquanto corre e inclina para o lado do movimento
             // (o pulo é só visual, no corpo, para não empurrar a posição)
             corpo.position.y = Math.abs(Math.sin(tempoCorrida)) * 0.08;
@@ -269,8 +306,10 @@ function initBichinho() {
         } else {
             bracoEsq.rotation.z *= 0.85;
             bracoDir.rotation.z *= 0.85;
-            peEsq.rotation.x *= 0.85;
-            peDir.rotation.x *= 0.85;
+            peEsq.rotation.z *= 0.85;
+            peDir.rotation.z *= 0.85;
+            peEsq.position.y += (-0.45 - peEsq.position.y) * 0.2;
+            peDir.position.y += (-0.45 - peDir.position.y) * 0.2;
             corpo.position.y *= 0.85;
             bicho.rotation.z *= 0.85;
             // Respiração parado
@@ -284,6 +323,13 @@ function initBichinho() {
         } else {
             bicho.scale.y += (1 - bicho.scale.y) * Math.min(1, dt * 12);
         }
+        // Pupilas olham para onde o mouse está
+        const olharX = Math.max(-0.055, Math.min(0.055, dx * 0.035));
+        const olharY = Math.max(-0.045, Math.min(0.045, dy * 0.03));
+        pupilas.forEach((p) => {
+            p.grupo.position.x += ((p.x + olharX) - p.grupo.position.x) * Math.min(1, dt * 10);
+            p.grupo.position.y += ((0.2 + olharY) - p.grupo.position.y) * Math.min(1, dt * 10);
+        });
         // Antena balança
         bolinha.position.x = 0.1 + Math.sin(agora / 400) * 0.05;
 
