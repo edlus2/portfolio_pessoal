@@ -161,8 +161,8 @@ function initBichinho() {
     corpo.scale.set(1, 1.25, 0.92);
     bicho.add(corpo);
     const barriga = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 16), barrigaMat);
-    barriga.scale.set(0.82, 0.82, 0.28);
-    barriga.position.set(0, -0.28, 0.38);
+    barriga.scale.set(0.75, 0.9, 0.22);
+    barriga.position.set(0, -0.32, 0.42);
     bicho.add(barriga);
     // Olhos grandes e vivos: íris, pupila que olha para o mouse e brilho
     const irisMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.1 });
@@ -201,13 +201,6 @@ function initBichinho() {
         detalhe.position.set(x, 0.2, 0.08);
         bicho.add(detalhe);
     });
-    const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.42, 8), headsetMat);
-    mic.position.set(0.48, -0.02, 0.32);
-    mic.rotation.z = 1.15;
-    bicho.add(mic);
-    const pontaMic = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), cianoMat);
-    pontaMic.position.set(0.3, -0.12, 0.38);
-    bicho.add(pontaMic);
     // Antena com bolinha brilhante
     const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), verde);
     haste.position.set(0, 0.82, 0);
@@ -237,10 +230,10 @@ function initBichinho() {
     });
     // Sombra suave no chão imaginário, abaixo do bicho
     const sombra = new THREE.Mesh(
-        new THREE.CircleGeometry(0.45, 24),
-        new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.12 })
+        new THREE.CircleGeometry(0.38, 24),
+        new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.08 })
     );
-    sombra.position.set(0, -0.75, -0.1);
+    sombra.position.set(0, -0.92, -0.1); sombra.scale.y=0.35;
     bicho.add(sombra);
 
     // O alvo é o mouse na tela, convertido para o mundo 3D no plano z=0.
