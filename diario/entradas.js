@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-30",
+    tag: "Unity · 30/12/2026",
+    titulo: "Quest for Her: Goblin de Fogo, auditorias e nova equipe com foco no visual",
+    texto: "Dia de Quest for Her: as rodadas da melhoria contínua corrigiram e enviaram para a main bugs de economia, conquistas, interface, entrada, música, vilarejo e modelos, a ferreira viajante virou loja completa por decisão de Edlu e o Goblin de Fogo gerado em 3D foi revisado e ligado no código, aguardando a Toqi subir o modelo e o teste dele jogando. À noite ele definiu o foco no visual e nos modelos 3D e uma nova divisão de trabalho — o Cue gera os modelos 3D, a Toqi sobe imagens, texturas e modelos revisados direto no GitHub e o Mestre gerencia e revisa —, e apontou o bug da roleta que caía no 2 e andava 3: a causa era um bônus de +1 escondido, e a correção foi enviada no mesmo dia, com a regra que ele definiu — caiu X, anda X, e o bônus só garante a fuga.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-29",
     tag: "Unity · 29/12/2026",
     titulo: "Quest for Her: validação do mapa reforçada, balanceamento aprovado e 5 bugs corrigidos na auditoria",
