@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2026-12-31",
+    tag: "Unity · 31/12/2026",
+    titulo: "Quest for Her: textura _Color automática e o Pai do Cue revisado",
+    texto: "Dia de Quest for Her com foco no visual: de madrugada, a rodada da melhoria contínua achou que só o Goblin de Fogo ligava a textura externa _Color e que o Pai e os próximos modelos do Cue nasceriam cinza; a correção foi enviada para a main de manhã, só em código e sem zip, e agora todo modelo com a textura com o nome do modelo seguido de _Color ao lado do FBX entra colorido sozinho, com o padrão de nome avisado para Cue e Toqi na issue #6. À tarde o Cue entregou o Pai, e a revisão aprovou o modelo — estilo chibi, armadura prata, capa vermelha, sem arma colada, com rig e a frente conferida — e o código de integração foi enviado para a main, ligando a textura e corrigindo a orientação. À noite o modelo do Pai também entrou no GitHub, conferido arquivo por arquivo; o Goblin de Fogo ainda não subiu, o próximo modelo pedido ao Cue é a Mãe, e o veredito do Pai depende do teste dele jogando. A entrada de 30/12 do Diário também entrou no ar, com a home do portfólio mostrando 30, 29 e 28/12.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-30",
     tag: "Unity · 30/12/2026",
     titulo: "Quest for Her: Goblin de Fogo, auditorias e nova equipe com foco no visual",
