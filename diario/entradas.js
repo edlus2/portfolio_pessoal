@@ -8,6 +8,13 @@
 // primeiro) e renderiza os cartões com busca e paginação.
 const ENTRADAS = [
   {
+    data: "2027-01-01",
+    tag: "Unity · 01/01/2027",
+    titulo: "Feriado leve: Diário de 31/12 no ar, confirmação do Pai registrada e reset do Tripo em 19/01",
+    texto: "Primeiro dia do ano, ritmo de feriado e sem código novo nos jogos: de manhã Edlu aprovou e a entrada de 31/12 do Diário entrou no ar corrigida — o Pai já estava no GitHub, sem esperar apresentação —, com a home mostrando 31, 30 e 29/12. No Quest for Her, a rodada das 9h da melhoria contínua finalmente registrou na issue #6 a confirmação que tinha falhado na virada: o Pai já está na main, falta a Toqi subir o Goblin de Fogo e o próximo modelo do Cue é a Mãe, sem empilhar mudança nova enquanto o teste jogando não vem. À tarde veio o aprendizado do dia: os créditos mensais do Tripo resetam na data da compra, não no dia 1º — a assinatura foi feita em 19/12, então liberam em 19/01, e o que sobrar não acumula para o mês seguinte. A fila para baixar primeiro já ficou pronta, com Caminhão Médico, Torre e Gerador definitivos, que já estão gerados esperando exportação, e Edlu pediu lembrete na manhã de 19/01.",
+    link: "https://github.com/edlus2/Unity"
+  },
+  {
     data: "2026-12-31",
     tag: "Unity · 31/12/2026",
     titulo: "Quest for Her: textura _Color automática e o Pai do Cue revisado",
